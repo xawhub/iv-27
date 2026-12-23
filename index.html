@@ -1,1718 +1,1652 @@
 <!DOCTYPE html>
 <html lang="pl">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
-  <title>I dwell in Possibility – Edynburg 2027</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>I dwell in Possibility – · 04 / 2027</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #111110;
+    --surface: #171715;
+    --surface-hover: #1d1d1a;
+    --paper: #EAE4D7;
+    --paper-ink: #141413;
+    --paper-muted: #68655d;
+    --ink: #EAE4D7;
+    --muted: #938e84;
+    --rule: rgba(234, 228, 215, 0.14);
+    --rule-strong: rgba(234, 228, 215, 0.28);
+    --accent: #C49A45;
+    --font-serif: 'Cormorant Garamond', Georgia, serif;
+    --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
 
-  <!-- Google Fonts: Cormorant Garamond (wyłącznie cytat), Inter (UI), IBM Plex Mono (dane techniczne) -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+  *, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
 
-  <style>
-    /* ==========================================================================
-       DESIGN TOKENS & RESET
-       ========================================================================== */
-    :root {
-      --bg: #111110;
-      --surface: #171715;
-      --surface-hover: #1E1E1B;
-      --hairline: rgba(234, 228, 215, 0.16);
-      --hairline-strong: rgba(234, 228, 215, 0.34);
+  html {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
 
-      --ink: #EAE4D7;
-      --ink-muted: rgba(234, 228, 215, 0.62);
-      --ink-faint: rgba(234, 228, 215, 0.38);
-      --accent: #C49A45;
-      --accent-soft: rgba(196, 154, 69, 0.14);
+  body {
+    min-height: 100dvh;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.55;
+    overflow-x: hidden;
+  }
 
-      --paper: #EAE4D7;
-      --paper-ink: #141413;
-      --paper-muted: rgba(20, 20, 19, 0.62);
-      --paper-hairline: rgba(20, 20, 19, 0.18);
+  body.cover-active {
+    overflow: hidden;
+  }
 
-      --font-serif: 'Cormorant Garamond', Georgia, serif;
-      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+  button {
+    font: inherit;
+    color: inherit;
+    background: none;
+    border: none;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
 
-      --ease-heavy: cubic-bezier(0.77, 0, 0.175, 1);
-      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-      --max-w: 920px;
-    }
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
 
-    *, *::before, *::after {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      -webkit-tap-highlight-color: transparent;
-    }
+  /* ================= COVER ================= */
+  .cover {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    background: var(--bg);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: clamp(20px, 4vw, 36px);
+    transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+                visibility 0.55s;
+  }
 
-    html {
-      scroll-behavior: smooth;
-      background-color: var(--bg);
-      color: var(--ink);
-      font-size: 16px;
-    }
+  .cover.is-hidden {
+    opacity: 0;
+    transform: translateY(-18px);
+    visibility: hidden;
+    pointer-events: none;
+  }
 
-    body {
-      font-family: var(--font-sans);
-      font-weight: 300;
-      line-height: 1.55;
-      background-color: var(--bg);
-      color: var(--ink);
-      overflow-x: hidden;
-      -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
-    }
+  .cover-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
 
-    body.is-locked {
-      overflow: hidden;
-      height: 100dvh;
-    }
+  .cover-center {
+    width: 100%;
+    max-width: 780px;
+    margin: 0 auto;
+    text-align: center;
+    padding: 24px 0;
+  }
 
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
+  .cover-quote {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    font-size: clamp(34px, 7.2vw, 72px);
+    line-height: 1.08;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+    margin-bottom: 28px;
+  }
 
-    button {
-      font: inherit;
-      color: inherit;
-      background: none;
-      border: none;
-      cursor: pointer;
-    }
+  .cover-rule {
+    height: 1px;
+    background: var(--rule);
+    margin-bottom: 14px;
+  }
 
-    button:focus-visible,
-    a:focus-visible {
-      outline: 1px solid var(--accent);
-      outline-offset: 3px;
-    }
+  .cover-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
 
-    .mono {
-      font-family: var(--font-mono);
-      font-variant-numeric: tabular-nums;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-    }
+  .cover-bottom {
+    display: flex;
+    justify-content: center;
+    padding-bottom: max(8px, env(safe-area-inset-bottom));
+  }
 
-    .container {
-      width: 100%;
-      max-width: var(--max-w);
-      margin: 0 auto;
-      padding: 0 20px;
-    }
+  .open-btn {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    padding: 15px 38px;
+    border: 1px solid var(--rule-strong);
+    color: var(--ink);
+    transition: background 0.2s, color 0.2s, border-color 0.2s;
+  }
 
-    @media (min-width: 768px) {
-      .container {
-        padding: 0 40px;
-      }
-    }
+  .open-btn:hover, .open-btn:focus-visible {
+    background: var(--paper);
+    color: var(--paper-ink);
+    border-color: var(--paper);
+    outline: none;
+  }
 
-    /* ==========================================================================
-       1. COVER SCREEN (NO SLIDER — CLEAN EDITORIAL BUTTON)
-       ========================================================================== */
-    .cover {
-      position: fixed;
-      inset: 0;
-      z-index: 500;
-      height: 100dvh;
-      width: 100%;
-      background-color: var(--bg);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      padding: 24px 20px;
-      transition: transform 0.85s var(--ease-heavy), opacity 0.6s var(--ease-out);
-      will-change: transform, opacity;
-    }
+  /* ================= TOP BAR ================= */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: rgba(17, 17, 16, 0.92);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--rule);
+  }
 
-    @media (min-width: 768px) {
-      .cover {
-        padding: 36px 48px;
-      }
-    }
+  .topbar-inner {
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
 
-    .cover.is-opened {
-      transform: translateY(-100%);
-      opacity: 0;
-      pointer-events: none;
-    }
+  .start-btn {
+    color: var(--muted);
+    padding: 6px 0;
+    transition: color 0.2s;
+    white-space: nowrap;
+  }
 
-    .cover.is-done {
-      visibility: hidden;
-    }
+  .start-btn:hover {
+    color: var(--ink);
+  }
 
-    /* Subtle technical corner crop marks */
-    .crop-mark {
-      position: absolute;
-      width: 12px;
-      height: 12px;
-      pointer-events: none;
-    }
+  .countdown {
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+    text-align: center;
+    white-space: nowrap;
+  }
 
-    .crop-mark--tl {
-      top: 12px;
-      left: 12px;
-      border-top: 1px solid var(--hairline-strong);
-      border-left: 1px solid var(--hairline-strong);
-    }
+  .saved-btn {
+    border: 1px solid var(--rule-strong);
+    padding: 7px 12px;
+    color: var(--ink);
+    white-space: nowrap;
+    transition: border-color 0.2s, color 0.2s;
+  }
 
-    .crop-mark--tr {
-      top: 12px;
-      right: 12px;
-      border-top: 1px solid var(--hairline-strong);
-      border-right: 1px solid var(--hairline-strong);
-    }
+  .saved-btn:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
 
-    .crop-mark--bl {
-      bottom: 12px;
-      left: 12px;
-      border-bottom: 1px solid var(--hairline-strong);
-      border-left: 1px solid var(--hairline-strong);
-    }
+  .saved-count {
+    color: var(--accent);
+  }
 
-    .crop-mark--br {
-      bottom: 12px;
-      right: 12px;
-      border-bottom: 1px solid var(--hairline-strong);
-      border-right: 1px solid var(--hairline-strong);
-    }
+  /* ================= MAIN LAYOUT ================= */
+  .main {
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 36px 20px 64px;
+  }
 
-    @media (min-width: 768px) {
-      .crop-mark--tl { top: 20px; left: 20px; }
-      .crop-mark--tr { top: 20px; right: 20px; }
-      .crop-mark--bl { bottom: 20px; left: 20px; }
-      .crop-mark--br { bottom: 20px; right: 20px; }
-    }
+  /* ================= BOARDING PASS ================= */
+  .ticket {
+    position: relative;
+    background: var(--paper);
+    color: var(--paper-ink);
+    margin-bottom: 16px;
+    overflow: hidden;
+  }
 
-    .cover-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 10px;
-      color: var(--ink-muted);
-      padding: 4px 2px;
-    }
+  .ticket-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 28px;
+    border-bottom: 1px solid rgba(20, 20, 19, 0.12);
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    letter-spacing: 0.14em;
+    color: var(--paper-muted);
+    text-transform: uppercase;
+  }
 
-    .cover-center {
-      width: 100%;
-      max-width: 680px;
-      margin: 0 auto;
-      text-align: center;
-    }
+  .ticket-legs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+  }
 
-    .cover-quote {
-      font-family: var(--font-serif);
-      font-weight: 300;
-      font-size: clamp(2.5rem, 9.5vw, 5.4rem);
-      line-height: 1.02;
-      letter-spacing: -0.02em;
-      color: var(--ink);
-      margin-bottom: 28px;
-    }
+  .leg {
+    padding: 24px 28px 26px;
+  }
 
-    .cover-divider {
-      border-top: 1px solid var(--hairline);
-      padding-top: 14px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 10px;
-      color: var(--ink-muted);
-    }
+  .leg + .leg {
+    border-left: 1px solid rgba(20, 20, 19, 0.12);
+  }
 
-    .cover-bottom {
-      width: 100%;
-      max-width: 680px;
-      margin: 0 auto;
-      display: flex;
-      justify-content: center;
-      padding-bottom: 12px;
-    }
+  .leg-meta {
+    display: flex;
+    justify-content: space-between;
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    letter-spacing: 0.12em;
+    color: var(--paper-muted);
+    text-transform: uppercase;
+    margin-bottom: 14px;
+  }
 
-    .cover-open-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      font-family: var(--font-mono);
-      font-size: 11px;
-      font-weight: 500;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--ink);
-      border: 1px solid var(--ink);
-      padding: 15px 38px;
-      min-width: 180px;
-      background-color: transparent;
-      transition: background-color 0.22s var(--ease-out), color 0.22s var(--ease-out), transform 0.15s ease;
-    }
+  .leg-route {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 16px;
+  }
 
-    .cover-open-btn:hover,
-    .cover-open-btn:active {
-      background-color: var(--paper);
-      color: var(--paper-ink);
-    }
+  .airport {
+    font-family: var(--font-sans);
+    font-weight: 500;
+    font-size: clamp(28px, 4.5vw, 38px);
+    line-height: 1;
+    letter-spacing: -0.02em;
+  }
 
-    /* ==========================================================================
-       2. STICKY TOP BAR
-       ========================================================================== */
-    .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 120;
-      background-color: rgba(17, 17, 16, 0.94);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      border-bottom: 1px solid var(--hairline);
-    }
+  .airport-right {
+    text-align: right;
+  }
 
+  .city {
+    font-size: 11.5px;
+    color: var(--paper-muted);
+    margin-top: 6px;
+  }
+
+  .time {
+    font-family: var(--font-mono);
+    font-size: 12.5px;
+    font-weight: 500;
+    margin-top: 4px;
+  }
+
+  .route-line {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .route-bar {
+    width: 100%;
+    height: 1px;
+    background: rgba(20, 20, 19, 0.35);
+    position: relative;
+  }
+
+  .route-bar::before, .route-bar::after {
+    content: "";
+    position: absolute;
+    top: -2.5px;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--paper-ink);
+  }
+
+  .route-bar::before { left: 0; }
+  .route-bar::after { right: 0; }
+
+  .route-label {
+    font-family: var(--font-mono);
+    font-size: 9.5px;
+    letter-spacing: 0.12em;
+    color: var(--paper-muted);
+    text-transform: uppercase;
+  }
+
+  .ticket-perf {
+    position: relative;
+    height: 1px;
+    border-top: 1px dashed rgba(20, 20, 19, 0.22);
+    margin: 0 14px;
+  }
+
+  .ticket-notch {
+    position: absolute;
+    top: -9px;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: var(--bg);
+  }
+
+  .ticket-notch.left { left: -23px; }
+  .ticket-notch.right { right: -23px; }
+
+  .ticket-foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding: 16px 28px 18px;
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    letter-spacing: 0.14em;
+    color: var(--paper-muted);
+    text-transform: uppercase;
+  }
+
+  .barcode {
+    height: 24px;
+    width: 144px;
+    display: block;
+    flex-shrink: 0;
+  }
+
+  /* ================= ADDRESS BLOCK ================= */
+  .address-card {
+    border: 1px solid var(--rule);
+    background: var(--surface);
+    padding: 20px 24px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 44px;
+  }
+
+  .address-label {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    letter-spacing: 0.14em;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+
+  .address-value {
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--ink);
+  }
+
+  .address-sub {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin-top: 5px;
+  }
+
+  .address-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .action-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 10px 14px;
+    border: 1px solid var(--rule-strong);
+    color: var(--ink);
+    transition: border-color 0.2s, background 0.2s, color 0.2s;
+  }
+
+  .action-btn:hover {
+    border-color: var(--ink);
+    background: rgba(234, 228, 215, 0.06);
+  }
+
+  .action-btn.is-done {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  /* ================= DAYS SECTION ================= */
+  .section-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+
+  .section-kicker {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+
+  .day-tabs {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+    margin-bottom: 32px;
+  }
+
+  .day-tab {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 3px;
+    padding: 14px 12px;
+    border-right: 1px solid var(--rule);
+    text-align: left;
+    transition: background 0.2s, color 0.2s;
+    position: relative;
+  }
+
+  .day-tab:last-child {
+    border-right: none;
+  }
+
+  .day-tab:hover {
+    background: var(--surface);
+  }
+
+  .day-tab.is-active {
+    background: var(--paper);
+    color: var(--paper-ink);
+  }
+
+  .tab-num {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    opacity: 0.65;
+  }
+
+  .tab-date {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+  }
+
+  /* Day content */
+  .day-header {
+    margin-bottom: 24px;
+  }
+
+  .day-date-full {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  .day-title {
+    font-size: clamp(24px, 4vw, 32px);
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+    margin-bottom: 10px;
+  }
+
+  .day-note {
+    font-size: 14.5px;
+    color: var(--muted);
+    max-width: 68ch;
+  }
+
+  /* Anchor / Spoiler Card */
+  .anchor-card {
+    border: 1px solid var(--rule-strong);
+    background: var(--surface);
+    padding: 22px 24px;
+    margin-bottom: 28px;
+  }
+
+  .anchor-card.is-spoiler-locked {
+    border-style: dashed;
+    border-color: rgba(196, 154, 69, 0.45);
+  }
+
+  .anchor-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+
+  .anchor-tag {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    letter-spacing: 0.15em;
+    color: var(--accent);
+    text-transform: uppercase;
+  }
+
+  .anchor-name {
+    font-size: 20px;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    margin-bottom: 4px;
+  }
+
+  .anchor-sub {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--muted);
+    margin-bottom: 10px;
+  }
+
+  .anchor-desc {
+    font-size: 14px;
+    color: rgba(234, 228, 215, 0.85);
+    margin-bottom: 16px;
+    max-width: 64ch;
+  }
+
+  .anchor-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .spoiler-hint {
+    font-size: 15px;
+    color: var(--ink);
+    margin-bottom: 16px;
+  }
+
+  .spoiler-btn {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    padding: 10px 16px;
+    border: 1px solid var(--accent);
+    color: var(--accent);
+    transition: background 0.2s, color 0.2s;
+  }
+
+  .spoiler-btn:hover {
+    background: var(--accent);
+    color: var(--paper-ink);
+  }
+
+  /* Loose nearby spots list */
+  .spots-label {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    letter-spacing: 0.15em;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+
+  .spots-list {
+    border-top: 1px solid var(--rule);
+  }
+
+  .spot-item {
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .spot-trigger {
+    width: 100%;
+    padding: 16px 6px;
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    align-items: center;
+    gap: 14px;
+    text-align: left;
+    transition: background 0.15s;
+  }
+
+  .spot-trigger:hover {
+    background: rgba(234, 228, 215, 0.03);
+  }
+
+  .spot-name {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--ink);
+  }
+
+  .spot-cat {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+
+  .spot-plus {
+    font-family: var(--font-mono);
+    font-size: 14px;
+    color: var(--muted);
+    width: 18px;
+    text-align: right;
+  }
+
+  .spot-item.is-open .spot-plus {
+    color: var(--accent);
+  }
+
+  .spot-panel {
+    display: none;
+    padding: 0 6px 18px;
+  }
+
+  .spot-item.is-open .spot-panel {
+    display: block;
+  }
+
+  .spot-desc {
+    font-size: 14px;
+    color: var(--muted);
+    margin-bottom: 14px;
+    max-width: 64ch;
+  }
+
+  .spot-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .day-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-top: 28px;
+    padding-top: 18px;
+  }
+
+  .day-nav-btn {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    padding: 8px 0;
+    transition: color 0.2s;
+  }
+
+  .day-nav-btn:hover:not(:disabled) {
+    color: var(--ink);
+  }
+
+  .day-nav-btn:disabled {
+    opacity: 0.25;
+    cursor: default;
+  }
+
+  /* ================= FOOTER ================= */
+  .footer {
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 24px 20px 44px;
+    border-top: 1px solid var(--rule);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    letter-spacing: 0.12em;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+
+  /* ================= SAVED DRAWER ================= */
+  .drawer-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 80;
+    background: rgba(0, 0, 0, 0.62);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.25s, visibility 0.25s;
+  }
+
+  .drawer-backdrop.is-open {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .drawer {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 90;
+    width: min(400px, 92vw);
+    background: var(--bg);
+    border-left: 1px solid var(--rule-strong);
+    display: flex;
+    flex-direction: column;
+    transform: translateX(100%);
+    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .drawer.is-open {
+    transform: translateX(0);
+  }
+
+  .drawer-head {
+    padding: 18px 22px;
+    border-bottom: 1px solid var(--rule);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  .drawer-body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 18px 22px;
+  }
+
+  .drawer-empty {
+    font-size: 13.5px;
+    color: var(--muted);
+    padding: 24px 0;
+  }
+
+  .drawer-item {
+    padding: 14px 0;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .drawer-item-day {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+
+  .drawer-item-name {
+    font-size: 14.5px;
+    font-weight: 500;
+    margin-bottom: 10px;
+  }
+
+  .drawer-item-actions {
+    display: flex;
+    gap: 8px;
+  }
+
+  /* ================= RESPONSIVE ================= */
+  @media (max-width: 720px) {
     .topbar-inner {
-      min-height: 52px;
-      display: grid;
-      grid-template-columns: auto 1fr auto;
-      align-items: center;
-      gap: 8px;
-      padding-top: 8px;
-      padding-bottom: 8px;
-    }
-
-    .topbar-brand {
+      padding: 11px 16px;
       font-size: 10px;
-      color: var(--ink);
-      font-weight: 500;
-      white-space: nowrap;
     }
 
-    .topbar-countdown {
-      text-align: center;
+    .countdown {
       font-size: 10px;
-      color: var(--ink-muted);
-      white-space: nowrap;
     }
 
-    .saved-btn {
-      font-size: 10px;
-      color: var(--ink);
-      padding: 6px 10px;
-      border: 1px solid var(--hairline-strong);
-      transition: border-color 0.2s ease, background-color 0.2s ease;
-      white-space: nowrap;
+    .main {
+      padding: 24px 16px 48px;
     }
 
-    .saved-btn:hover {
-      border-color: var(--accent);
-      background-color: var(--surface);
-    }
-
-    .saved-btn .accent {
-      color: var(--accent);
-    }
-
-    @media (max-width: 440px) {
-      .topbar-brand { font-size: 9px; letter-spacing: 0.03em; }
-      .topbar-countdown { font-size: 9px; letter-spacing: 0.02em; }
-      .saved-btn { font-size: 9px; padding: 5px 8px; letter-spacing: 0.03em; }
-    }
-
-    /* ==========================================================================
-       MAIN CONTENT
-       ========================================================================== */
-    .main-content {
-      opacity: 0;
-      transform: translateY(14px);
-      transition: opacity 0.65s var(--ease-out) 0.1s, transform 0.7s var(--ease-out) 0.1s;
-    }
-
-    .main-content.is-visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    .top-section {
-      padding: 32px 0 36px;
-      border-bottom: 1px solid var(--hairline);
-    }
-
-    @media (min-width: 768px) {
-      .top-section {
-        padding: 48px 0 52px;
-      }
-    }
-
-    /* ==========================================================================
-       3. FLIGHT BOARDING PASS SECTION
-       ========================================================================== */
-    .ticket {
-      background-color: var(--paper);
-      color: var(--paper-ink);
-      position: relative;
-      margin-bottom: 16px;
-    }
-
-    .ticket-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 12px 18px;
-      border-bottom: 1px solid var(--paper-hairline);
-      font-size: 10px;
-      color: var(--paper-muted);
-    }
-
-    @media (min-width: 768px) {
-      .ticket-head {
-        padding: 14px 28px;
-      }
+    .ticket-head, .ticket-foot {
+      padding: 14px 18px;
     }
 
     .ticket-legs {
-      padding: 22px 18px;
-      display: grid;
       grid-template-columns: 1fr;
-      gap: 24px;
-    }
-
-    @media (min-width: 720px) {
-      .ticket-legs {
-        padding: 28px 28px;
-        grid-template-columns: 1fr 1fr;
-        gap: 32px;
-      }
     }
 
     .leg {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
+      padding: 20px 18px;
     }
 
-    @media (max-width: 719px) {
-      .leg:first-child {
-        padding-bottom: 22px;
-        border-bottom: 1px solid var(--paper-hairline);
-      }
+    .leg + .leg {
+      border-left: none;
+      border-top: 1px solid rgba(20, 20, 19, 0.12);
     }
 
-    @media (min-width: 720px) {
-      .leg:first-child {
-        padding-right: 32px;
-        border-right: 1px solid var(--paper-hairline);
-      }
-    }
-
-    .leg-meta {
-      display: flex;
-      justify-content: space-between;
-      font-size: 10px;
-      color: var(--paper-muted);
-    }
-
-    .leg-route {
-      display: grid;
-      grid-template-columns: auto 1fr auto;
-      align-items: center;
-      gap: 14px;
-    }
-
-    .iata {
-      font-family: var(--font-sans);
-      font-size: clamp(1.75rem, 4.5vw, 2.2rem);
-      font-weight: 500;
-      letter-spacing: -0.03em;
-      line-height: 1;
-      color: var(--paper-ink);
-    }
-
-    .city {
-      font-size: 11px;
-      color: var(--paper-muted);
-      margin-top: 4px;
-    }
-
-    .time {
-      font-family: var(--font-mono);
-      font-size: 12px;
-      font-weight: 500;
-      margin-top: 3px;
-      color: var(--paper-ink);
-    }
-
-    .leg-right {
-      text-align: right;
-    }
-
-    .leg-line-wrap {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 5px;
-    }
-
-    .leg-line {
-      width: 100%;
-      height: 1px;
-      background-color: var(--paper-ink);
-      position: relative;
-    }
-
-    .leg-line::before,
-    .leg-line::after {
-      content: '';
-      position: absolute;
-      top: 50%;
-      width: 4px;
-      height: 4px;
-      background-color: var(--paper-ink);
-      transform: translateY(-50%);
-    }
-    .leg-line::before { left: 0; }
-    .leg-line::after { right: 0; }
-
-    .leg-code {
-      font-size: 9px;
-      color: var(--paper-muted);
-    }
-
-    .ticket-perf {
-      position: relative;
-      height: 18px;
-      display: flex;
-      align-items: center;
-    }
-
-    .ticket-perf::before,
-    .ticket-perf::after {
-      content: '';
-      position: absolute;
-      top: 50%;
-      width: 16px;
-      height: 16px;
-      border-radius: 50%;
-      background-color: var(--bg);
-      transform: translateY(-50%);
-      z-index: 2;
-    }
-
-    .ticket-perf::before { left: -8px; }
-    .ticket-perf::after { right: -8px; }
-
-    .ticket-perf-line {
-      width: 100%;
-      border-top: 1px dashed rgba(20, 20, 19, 0.28);
-    }
-
-    .ticket-foot {
-      padding: 14px 18px 18px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 14px;
-    }
-
-    @media (min-width: 768px) {
-      .ticket-foot {
-        padding: 16px 28px 20px;
-      }
-    }
-
-    .ticket-foot-meta {
-      font-size: 10px;
-      color: var(--paper-muted);
-    }
-
-    /* ==========================================================================
-       4. ACCOMMODATION ADDRESS BLOCK (ADDRESS ONLY)
-       ========================================================================== */
-    .address-block {
-      border: 1px solid var(--hairline);
-      background-color: var(--surface);
+    .address-card {
       padding: 18px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
+      margin-bottom: 34px;
     }
 
-    @media (min-width: 640px) {
-      .address-block {
-        padding: 20px 28px;
-        flex-direction: row;
-        justify-content: space-between;
-        align-items: center;
-      }
-    }
-
-    .address-label {
-      font-size: 10px;
-      color: var(--accent);
-      margin-bottom: 5px;
-    }
-
-    .address-value {
-      font-size: 15px;
-      font-weight: 400;
-      color: var(--ink);
-    }
-
-    .address-actions {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .action-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-family: var(--font-mono);
-      font-size: 10px;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      padding: 8px 12px;
-      border: 1px solid var(--hairline-strong);
-      color: var(--ink);
-      transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
-    }
-
-    .action-btn:hover {
-      border-color: var(--accent);
-      background-color: var(--surface-hover);
-    }
-
-    .action-btn.is-active {
-      border-color: var(--accent);
-      background-color: var(--accent-soft);
-      color: var(--ink);
-    }
-
-    /* ==========================================================================
-       5. 6-DAY ITINERARY
-       ========================================================================== */
-    .plan-section {
-      padding-top: 32px;
-      padding-bottom: 64px;
-    }
-
-    .tabs-bar {
-      position: sticky;
-      top: 52px;
-      z-index: 90;
-      background-color: rgba(17, 17, 16, 0.96);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      border-top: 1px solid var(--hairline);
-      border-bottom: 1px solid var(--hairline);
-      margin-bottom: 28px;
-    }
-
-    .tabs-scroll {
-      overflow-x: auto;
-      scrollbar-width: none;
-    }
-
-    .tabs-scroll::-webkit-scrollbar {
-      display: none;
-    }
-
-    .tabs-list {
-      display: flex;
-      min-width: max-content;
+    .day-tabs {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
     }
 
     .day-tab {
-      position: relative;
-      padding: 13px 15px;
-      font-size: 10px;
-      color: var(--ink-muted);
-      border-right: 1px solid var(--hairline);
-      transition: color 0.2s ease, background-color 0.2s ease;
-      white-space: nowrap;
+      border-bottom: 1px solid var(--rule);
     }
 
-    .day-tab:last-child {
+    .day-tab:nth-child(3n) {
       border-right: none;
     }
 
-    .day-tab:hover {
-      color: var(--ink);
+    .day-tab:nth-child(n+4) {
+      border-bottom: none;
     }
 
-    .day-tab.is-active {
-      color: var(--ink);
-      background-color: var(--surface);
-    }
-
-    .day-tab.is-active::after {
-      content: '';
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      height: 2px;
-      background-color: var(--accent);
-    }
-
-    .day-view {
-      animation: fadeIn 0.26s var(--ease-out);
-    }
-
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .day-head {
-      padding-bottom: 20px;
-      border-bottom: 1px solid var(--hairline);
-      margin-bottom: 24px;
-    }
-
-    .day-kicker {
-      font-size: 10px;
-      color: var(--accent);
-      margin-bottom: 8px;
-    }
-
-    .day-title {
-      font-size: clamp(1.45rem, 4.5vw, 2.1rem);
-      font-weight: 400;
-      letter-spacing: -0.02em;
-      line-height: 1.16;
-      color: var(--ink);
-      margin-bottom: 10px;
-    }
-
-    .day-note {
-      font-size: 14px;
-      color: var(--ink-muted);
-      max-width: 640px;
-    }
-
-    /* Anchor Card & Spoiler Box */
     .anchor-card {
-      background-color: var(--surface);
-      border: 1px solid var(--hairline-strong);
-      padding: 20px;
-      margin-bottom: 28px;
-    }
-
-    @media (min-width: 768px) {
-      .anchor-card {
-        padding: 24px 28px;
-      }
-    }
-
-    .anchor-card--spoiler {
-      border-color: rgba(196, 154, 69, 0.45);
-    }
-
-    .anchor-kicker {
-      font-size: 10px;
-      color: var(--accent);
-      margin-bottom: 8px;
-    }
-
-    .anchor-title {
-      font-size: 1.2rem;
-      font-weight: 400;
-      color: var(--ink);
-      margin-bottom: 8px;
-    }
-
-    .anchor-desc {
-      font-size: 14px;
-      color: var(--ink-muted);
-      margin-bottom: 16px;
-      max-width: 620px;
-    }
-
-    .spoiler-revealed {
-      margin-top: 14px;
-      padding: 16px 18px;
-      background-color: var(--paper);
-      color: var(--paper-ink);
-      animation: fadeIn 0.24s var(--ease-out);
-    }
-
-    .spoiler-revealed-title {
-      font-size: 1.15rem;
-      font-weight: 500;
-      margin-bottom: 6px;
-    }
-
-    .spoiler-revealed-desc {
-      font-size: 13.5px;
-      color: var(--paper-muted);
-      margin-bottom: 14px;
-    }
-
-    .action-btn--paper {
-      border-color: var(--paper-ink);
-      color: var(--paper-ink);
-    }
-
-    .action-btn--paper:hover {
-      background-color: var(--paper-ink);
-      color: var(--paper);
-      border-color: var(--paper-ink);
-    }
-
-    /* Nearby spots accordion */
-    .spots-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 10px;
-      color: var(--ink-muted);
-      margin-bottom: 10px;
-    }
-
-    .spots-list {
-      border-top: 1px solid var(--hairline);
-    }
-
-    .spot-item {
-      border-bottom: 1px solid var(--hairline);
+      padding: 18px;
     }
 
     .spot-trigger {
-      width: 100%;
-      padding: 15px 0;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      text-align: left;
+      grid-template-columns: 1fr auto;
+      row-gap: 4px;
     }
 
-    .spot-trigger:hover .spot-name {
-      color: #FFFFFF;
+    .spot-cat {
+      grid-column: 1 / 2;
+      order: 3;
     }
 
-    .spot-name-wrap {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      min-width: 0;
+    .spot-plus {
+      grid-column: 2 / 3;
+      grid-row: 1 / 3;
     }
 
-    .spot-dot {
-      width: 5px;
-      height: 5px;
-      border-radius: 50%;
-      background-color: var(--accent);
-      flex-shrink: 0;
-      opacity: 0;
-      transition: opacity 0.2s ease;
-    }
-
-    .spot-item.is-saved .spot-dot {
-      opacity: 1;
-    }
-
-    .spot-name {
-      font-size: 15px;
-      font-weight: 400;
-      color: var(--ink);
-      transition: color 0.2s ease;
-    }
-
-    .spot-chevron {
-      width: 16px;
-      height: 16px;
-      color: var(--ink-muted);
-      transition: transform 0.24s var(--ease-out), color 0.2s ease;
-      flex-shrink: 0;
-    }
-
-    .spot-item.is-open .spot-chevron {
-      transform: rotate(180deg);
-      color: var(--ink);
-    }
-
-    .spot-panel {
-      display: grid;
-      grid-template-rows: 0fr;
-      transition: grid-template-rows 0.24s var(--ease-out);
-    }
-
-    .spot-item.is-open .spot-panel {
-      grid-template-rows: 1fr;
-    }
-
-    .spot-panel-inner {
-      overflow: hidden;
-    }
-
-    .spot-panel-body {
-      padding: 0 0 18px 15px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    .spot-desc {
-      font-size: 13.5px;
-      color: var(--ink-muted);
-      max-width: 620px;
-    }
-
-    .spot-actions {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    /* ==========================================================================
-       6. FOOTER
-       ========================================================================== */
     .footer {
-      border-top: 1px solid var(--hairline);
-      padding: 28px 0 44px;
-      font-size: 10px;
-      color: var(--ink-muted);
+      padding: 20px 16px 36px;
     }
-
-    /* ==========================================================================
-       SAVED PLACES SLIDE-OVER DRAWER
-       ========================================================================== */
-    .drawer-backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 300;
-      background-color: rgba(10, 10, 9, 0.72);
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.28s ease;
-    }
-
-    .drawer-backdrop.is-open {
-      opacity: 1;
-      pointer-events: auto;
-    }
-
-    .drawer {
-      position: fixed;
-      top: 0;
-      right: 0;
-      bottom: 0;
-      z-index: 310;
-      width: 100%;
-      max-width: 390px;
-      background-color: var(--surface);
-      border-left: 1px solid var(--hairline-strong);
-      transform: translateX(100%);
-      transition: transform 0.34s var(--ease-out);
-      display: flex;
-      flex-direction: column;
-    }
-
-    .drawer.is-open {
-      transform: translateX(0);
-    }
-
-    .drawer-head {
-      padding: 16px 20px;
-      border-bottom: 1px solid var(--hairline);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .drawer-title {
-      font-size: 11px;
-      color: var(--ink);
-    }
-
-    .drawer-close {
-      width: 30px;
-      height: 30px;
-      border: 1px solid var(--hairline-strong);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--ink);
-    }
-
-    .drawer-close:hover {
-      border-color: var(--accent);
-      color: var(--accent);
-    }
-
-    .drawer-body {
-      flex: 1;
-      overflow-y: auto;
-      padding: 14px 20px;
-    }
-
-    .drawer-empty {
-      font-size: 13px;
-      color: var(--ink-muted);
-      padding: 20px 0;
-    }
-
-    .drawer-item {
-      padding: 14px 0;
-      border-bottom: 1px solid var(--hairline);
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 12px;
-    }
-
-    .drawer-item-day {
-      font-size: 9px;
-      color: var(--accent);
-      margin-bottom: 4px;
-    }
-
-    .drawer-item-name {
-      font-size: 14px;
-      color: var(--ink);
-      margin-bottom: 6px;
-    }
-
-    .drawer-item-link {
-      font-size: 10px;
-      color: var(--ink-muted);
-      border-bottom: 1px solid var(--hairline-strong);
-      padding-bottom: 1px;
-    }
-
-    .drawer-item-link:hover {
-      color: var(--ink);
-    }
-
-    .drawer-remove {
-      font-size: 9px;
-      color: var(--ink-muted);
-      padding: 4px 8px;
-      border: 1px solid var(--hairline);
-      flex-shrink: 0;
-    }
-
-    .drawer-remove:hover {
-      border-color: var(--ink);
-      color: var(--ink);
-    }
-  </style>
+  }
+</style>
 </head>
-<body class="is-locked">
+<body class="cover-active">
 
-  <!-- ========================================================================
-       1. COVER SCREEN
-       ======================================================================== -->
-  <section id="cover" class="cover" aria-label="Okładka dokumentu podróży">
-    <span class="crop-mark crop-mark--tl" aria-hidden="true"></span>
-    <span class="crop-mark crop-mark--tr" aria-hidden="true"></span>
-    <span class="crop-mark crop-mark--bl" aria-hidden="true"></span>
-    <span class="crop-mark crop-mark--br" aria-hidden="true"></span>
-
-    <div class="cover-top mono">
+  <!-- OPENING COVER -->
+  <section class="cover" id="cover" aria-label="Okładka">
+    <div class="cover-top">
       <span>55.95°N 3.22°W · DEAN VILLAGE</span>
       <span>04 / 2027</span>
     </div>
 
     <div class="cover-center">
-      <h1 class="cover-quote">I dwell in Possibility –</h1>
-      <div class="cover-divider mono">
+      <h1 class="cover-quote">I dwell in Possibility&nbsp;–</h1>
+      <div class="cover-rule"></div>
+      <div class="cover-meta">
         <span>EMILY DICKINSON</span>
         <span>18–23.04.2027</span>
       </div>
     </div>
 
     <div class="cover-bottom">
-      <button id="open-cover-btn" type="button" class="cover-open-btn">
-        OTWÓRZ →
-      </button>
+      <button type="button" class="open-btn" id="openBtn">OTWÓRZ →</button>
     </div>
   </section>
 
-  <!-- ========================================================================
-       2. STICKY TOP BAR
-       ======================================================================== -->
+  <!-- STICKY TOP BAR -->
   <header class="topbar">
-    <div class="container topbar-inner">
-      <a href="#top" class="topbar-brand mono">EDYNBURG · IV 2027</a>
-      <div id="countdown" class="topbar-countdown mono" aria-label="Odliczanie do wylotu">--d · --h · --m · --s</div>
-      <button id="open-drawer-btn" type="button" class="saved-btn mono">
-        ZAPISANE (<span id="saved-count" class="accent">0</span>)
+    <div class="topbar-inner">
+      <button type="button" class="start-btn" id="backTopBtn">← START</button>
+      <div class="countdown" id="countdown">--D · --H · --M · --S</div>
+      <button type="button" class="saved-btn" id="openDrawerBtn">
+        ZAPISANE (<span class="saved-count" id="savedCount">0</span>)
       </button>
     </div>
   </header>
 
-  <!-- ========================================================================
-       MAIN CONTENT
-       ======================================================================== -->
-  <main id="main-content" class="main-content">
+  <!-- MAIN CONTENT -->
+  <main class="main">
 
-    <!-- 3. FLIGHT BOARDING PASS & 4. ADDRESS BLOCK -->
-    <section id="top" class="top-section">
-      <div class="container">
-        <article class="ticket" aria-label="Karta pokładowa">
-          <div class="ticket-head mono">
-            <span>KARTA POKŁADOWA · 2 OSOBY</span>
-            <span>POZ ↔ EDI</span>
+    <!-- BOARDING PASS -->
+    <section class="ticket" aria-label="Loty">
+      <div class="ticket-head">
+        <span>KARTA POKŁADOWA · 2 OSOBY</span>
+        <span>POZ ↔ EDI</span>
+      </div>
+
+      <div class="ticket-legs">
+        <div class="leg">
+          <div class="leg-meta">
+            <span>WYLOT · ND, 18.04.2027</span>
+            <span>FR6619</span>
           </div>
-
-          <div class="ticket-legs">
-            <div class="leg">
-              <div class="leg-meta mono">
-                <span>WYLOT · ND, 18.04.2027</span>
-                <span>FR6619</span>
-              </div>
-              <div class="leg-route">
-                <div>
-                  <div class="iata">POZ</div>
-                  <div class="city">Poznań-Ławica</div>
-                  <div class="time">06:00</div>
-                </div>
-                <div class="leg-line-wrap">
-                  <div class="leg-line" aria-hidden="true"></div>
-                  <span class="leg-code mono">BEZPOŚREDNI</span>
-                </div>
-                <div class="leg-right">
-                  <div class="iata">EDI</div>
-                  <div class="city">Edynburg</div>
-                  <div class="time">07:25</div>
-                </div>
-              </div>
+          <div class="leg-route">
+            <div>
+              <div class="airport">POZ</div>
+              <div class="city">Poznań-Ławica</div>
+              <div class="time">06:00</div>
             </div>
-
-            <div class="leg">
-              <div class="leg-meta mono">
-                <span>POWRÓT · PT, 23.04.2027</span>
-                <span>FR6618</span>
-              </div>
-              <div class="leg-route">
-                <div>
-                  <div class="iata">EDI</div>
-                  <div class="city">Edynburg</div>
-                  <div class="time">14:15</div>
-                </div>
-                <div class="leg-line-wrap">
-                  <div class="leg-line" aria-hidden="true"></div>
-                  <span class="leg-code mono">BEZPOŚREDNI</span>
-                </div>
-                <div class="leg-right">
-                  <div class="iata">POZ</div>
-                  <div class="city">Poznań-Ławica</div>
-                  <div class="time">17:35</div>
-                </div>
-              </div>
+            <div class="route-line">
+              <div class="route-bar"></div>
+              <span class="route-label">BEZPOŚREDNI</span>
+            </div>
+            <div class="airport-right">
+              <div class="airport">EDI</div>
+              <div class="city">Edynburg</div>
+              <div class="time">07:25</div>
             </div>
           </div>
+        </div>
 
-          <div class="ticket-perf" aria-hidden="true">
-            <div class="ticket-perf-line"></div>
+        <div class="leg">
+          <div class="leg-meta">
+            <span>POWRÓT · PT, 23.04.2027</span>
+            <span>FR6618</span>
           </div>
-
-          <div class="ticket-foot">
-            <span class="ticket-foot-meta mono">18–23.04.2027 · 5 NOCY</span>
-            <svg width="132" height="26" viewBox="0 0 132 26" fill="#141413" aria-hidden="true">
-              <rect x="0" y="0" width="2" height="26" />
-              <rect x="4" y="0" width="1" height="26" />
-              <rect x="7" y="0" width="3" height="26" />
-              <rect x="12" y="0" width="1" height="26" />
-              <rect x="16" y="0" width="2" height="26" />
-              <rect x="20" y="0" width="4" height="26" />
-              <rect x="27" y="0" width="1" height="26" />
-              <rect x="30" y="0" width="2" height="26" />
-              <rect x="35" y="0" width="1" height="26" />
-              <rect x="39" y="0" width="3" height="26" />
-              <rect x="45" y="0" width="2" height="26" />
-              <rect x="50" y="0" width="1" height="26" />
-              <rect x="54" y="0" width="4" height="26" />
-              <rect x="61" y="0" width="1" height="26" />
-              <rect x="64" y="0" width="2" height="26" />
-              <rect x="69" y="0" width="3" height="26" />
-              <rect x="75" y="0" width="1" height="26" />
-              <rect x="79" y="0" width="2" height="26" />
-              <rect x="84" y="0" width="1" height="26" />
-              <rect x="88" y="0" width="4" height="26" />
-              <rect x="95" y="0" width="2" height="26" />
-              <rect x="100" y="0" width="1" height="26" />
-              <rect x="104" y="0" width="3" height="26" />
-              <rect x="110" y="0" width="1" height="26" />
-              <rect x="114" y="0" width="2" height="26" />
-              <rect x="119" y="0" width="4" height="26" />
-              <rect x="126" y="0" width="2" height="26" />
-              <rect x="130" y="0" width="2" height="26" />
-            </svg>
-          </div>
-        </article>
-
-        <!-- 4. ACCOMMODATION ADDRESS BLOCK (ADDRESS ONLY) -->
-        <div class="address-block" aria-label="Adres mieszkania">
-          <div>
-            <div class="address-label mono">MIESZKANIE · DEAN VILLAGE</div>
-            <div class="address-value">10 Dean Path Buildings, Edinburgh, EH4 3AZ</div>
-          </div>
-          <div class="address-actions">
-            <a id="address-maps-link" href="#" target="_blank" rel="noopener noreferrer" class="action-btn">
-              Google Maps ↗
-            </a>
-            <button id="copy-address-btn" type="button" class="action-btn">
-              Kopiuj adres
-            </button>
+          <div class="leg-route">
+            <div>
+              <div class="airport">EDI</div>
+              <div class="city">Edynburg</div>
+              <div class="time">14:15</div>
+            </div>
+            <div class="route-line">
+              <div class="route-bar"></div>
+              <span class="route-label">BEZPOŚREDNI</span>
+            </div>
+            <div class="airport-right">
+              <div class="airport">POZ</div>
+              <div class="city">Poznań-Ławica</div>
+              <div class="time">17:35</div>
+            </div>
           </div>
         </div>
       </div>
-    </section>
 
-    <!-- 5. 6-DAY ITINERARY -->
-    <section id="plan" class="plan-section" aria-label="Plan na 6 dni">
-      <div class="tabs-bar">
-        <div class="container tabs-scroll">
-          <div id="day-tabs" class="tabs-list" role="tablist" aria-label="Wybór dnia"></div>
-        </div>
+      <div class="ticket-perf">
+        <span class="ticket-notch left"></span>
+        <span class="ticket-notch right"></span>
       </div>
 
-      <div class="container">
-        <div id="day-view" class="day-view"></div>
+      <div class="ticket-foot">
+        <span>18–23.04.2027 · 5 NOCY</span>
+        <svg class="barcode" viewBox="0 0 144 24" aria-hidden="true">
+          <g fill="#141413">
+            <rect x="0" y="0" width="2" height="24"/>
+            <rect x="4" y="0" width="1" height="24"/>
+            <rect x="7" y="0" width="3" height="24"/>
+            <rect x="12" y="0" width="1" height="24"/>
+            <rect x="15" y="0" width="2" height="24"/>
+            <rect x="20" y="0" width="1" height="24"/>
+            <rect x="23" y="0" width="4" height="24"/>
+            <rect x="29" y="0" width="1" height="24"/>
+            <rect x="32" y="0" width="2" height="24"/>
+            <rect x="36" y="0" width="1" height="24"/>
+            <rect x="40" y="0" width="3" height="24"/>
+            <rect x="45" y="0" width="1" height="24"/>
+            <rect x="48" y="0" width="2" height="24"/>
+            <rect x="53" y="0" width="3" height="24"/>
+            <rect x="58" y="0" width="1" height="24"/>
+            <rect x="61" y="0" width="2" height="24"/>
+            <rect x="66" y="0" width="1" height="24"/>
+            <rect x="69" y="0" width="4" height="24"/>
+            <rect x="75" y="0" width="2" height="24"/>
+            <rect x="79" y="0" width="1" height="24"/>
+            <rect x="83" y="0" width="2" height="24"/>
+            <rect x="87" y="0" width="3" height="24"/>
+            <rect x="92" y="0" width="1" height="24"/>
+            <rect x="96" y="0" width="2" height="24"/>
+            <rect x="100" y="0" width="1" height="24"/>
+            <rect x="103" y="0" width="3" height="24"/>
+            <rect x="108" y="0" width="2" height="24"/>
+            <rect x="112" y="0" width="1" height="24"/>
+            <rect x="116" y="0" width="4" height="24"/>
+            <rect x="122" y="0" width="1" height="24"/>
+            <rect x="125" y="0" width="2" height="24"/>
+            <rect x="129" y="0" width="1" height="24"/>
+            <rect x="132" y="0" width="3" height="24"/>
+            <rect x="137" y="0" width="1" height="24"/>
+            <rect x="140" y="0" width="2" height="24"/>
+            <rect x="143" y="0" width="1" height="24"/>
+          </g>
+        </svg>
       </div>
     </section>
 
-    <!-- 6. FOOTER -->
-    <footer class="container footer mono">
-      EDYNBURG · 18–23.04.2027 · 10 DEAN PATH BUILDINGS, EH4 3AZ
-    </footer>
+    <!-- ADDRESS -->
+    <section class="address-card" aria-label="Adres mieszkania">
+      <div>
+        <div class="address-label">MIESZKANIE · DEAN VILLAGE</div>
+        <div class="address-value">10 Dean Path Buildings, Edinburgh, EH4 3AZ</div>
+        <div class="address-sub">SELF CHECK-IN OD 15:00</div>
+      </div>
+      <div class="address-actions">
+        <a class="action-btn" href="https://www.google.com/maps/search/?api=1&query=10+Dean+Path+Buildings+Edinburgh+EH4+3AZ" target="_blank" rel="noopener noreferrer">GOOGLE MAPS ↗</a>
+        <button type="button" class="action-btn" id="copyAddressBtn">KOPIUJ ADRES</button>
+      </div>
+    </section>
+
+    <!-- 6-DAY ITINERARY -->
+    <section aria-label="Plan wyjazdu">
+      <div class="section-bar">
+        <span class="section-kicker">PLAN · 6 DNI</span>
+        <span class="section-kicker">JEDNA OKOLICA + LUŹNE OPCJE</span>
+      </div>
+
+      <nav class="day-tabs" id="dayTabs" role="tablist" aria-label="Wybierz dzień"></nav>
+      <div id="dayContent"></div>
+    </section>
+
   </main>
 
-  <!-- SAVED PLACES SLIDE-OVER DRAWER -->
-  <div id="drawer-backdrop" class="drawer-backdrop" aria-hidden="true"></div>
-  <aside id="drawer" class="drawer" aria-label="Zapisane miejsca" aria-hidden="true">
+  <!-- FOOTER -->
+  <footer class="footer">
+    <span>EDYNBURG · 18–23.04.2027 · 10 DEAN PATH BUILDINGS, EH4 3AZ</span>
+    <button type="button" class="action-btn" id="backFootBtn">← WRÓĆ NA OKŁADKĘ</button>
+  </footer>
+
+  <!-- SAVED PLACES DRAWER -->
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="drawer" id="drawer" aria-label="Zapisane miejsca">
     <div class="drawer-head">
-      <span class="drawer-title mono">ZAPISANE MIEJSCA</span>
-      <button id="close-drawer-btn" type="button" class="drawer-close" aria-label="Zamknij">
-        <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3">
-          <path d="M3 3l10 10M13 3L3 13" />
-        </svg>
-      </button>
+      <span>ZAPISANE MIEJSCA</span>
+      <button type="button" id="closeDrawerBtn">ZAMKNIJ ✕</button>
     </div>
-    <div id="drawer-body" class="drawer-body"></div>
+    <div class="drawer-body" id="drawerBody"></div>
   </aside>
 
-  <script>
-    /* ==========================================================================
-       DATA & MAPS HELPER
-       ========================================================================== */
-    const ADDRESS_TEXT = '10 Dean Path Buildings, Edinburgh, EH4 3AZ';
+<script>
+(function () {
+  'use strict';
 
-    function buildMapsUrl(query) {
-      return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(query);
-    }
+  var DAYS = [{"id": "01", "shortDay": "ND", "date": "18.04", "fullDate": "Niedziela, 18.04.2027", "area": "Dean Village, Stockbridge i New Town", "note": "Lądowanie o 07:25, wejście do mieszkania od 15:00. Bagaże najwygodniej zostawić przy Haymarket albo Waverley i spokojnie przejść się po okolicy.", "anchor": {"id": "the-dome", "tag": "GŁÓWNY PUNKT", "name": "The Dome", "sub": "George Street · New Town", "desc": "Wczesny obiad albo popołudniowa herbata w dawnym gmachu banku z wielką kopułą.", "maps": "https://www.google.com/maps/search/?api=1&query=The+Dome+George+Street+Edinburgh", "spoiler": false}, "spots": [{"id": "water-of-leith", "name": "Water of Leith Walkway & Stockbridge", "cat": "Spacer", "desc": "Ścieżka wzdłuż rzeki prosto z Dean Village do dzielnicy z piekarniami i małymi sklepami.", "maps": "https://www.google.com/maps/search/?api=1&query=Stockbridge+Edinburgh"}, {"id": "the-pantry", "name": "The Pantry", "cat": "Śniadanie", "desc": "Dobre miejsce na konkretne śniadanie w Stockbridge.", "maps": "https://www.google.com/maps/search/?api=1&query=The+Pantry+Stockbridge+Edinburgh"}, {"id": "soderberg", "name": "Söderberg", "cat": "Kawa", "desc": "Kawa i skandynawskie wypieki po drodze.", "maps": "https://www.google.com/maps/search/?api=1&query=S%C3%B6derberg+Stockbridge+Edinburgh"}, {"id": "stockbridge-market", "name": "Stockbridge Market", "cat": "Targ", "desc": "Niedzielny targ z lokalnym jedzeniem i drobiazgami (warto sprawdzić, czy stoi w tę niedzielę).", "maps": "https://www.google.com/maps/search/?api=1&query=Stockbridge+Market+Edinburgh"}, {"id": "circus-lane", "name": "Circus Lane", "cat": "Uliczka", "desc": "Krótka, brukowana uliczka rzut beretem od głównej ulicy w Stockbridge.", "maps": "https://www.google.com/maps/search/?api=1&query=Circus+Lane+Edinburgh"}, {"id": "royal-botanic", "name": "Royal Botanic Garden", "cat": "Ogród", "desc": "Duży ogród na spokojny spacer. Tereny zewnętrzne są bezpłatne.", "maps": "https://www.google.com/maps/search/?api=1&query=Royal+Botanic+Garden+Edinburgh"}, {"id": "modern-one", "name": "Modern One", "cat": "Galeria", "desc": "Galeria sztuki nowoczesnej i ogród rzeźb blisko mieszkania.", "maps": "https://www.google.com/maps/search/?api=1&query=National+Galleries+Scotland+Modern+One+75+Belford+Road+Edinburgh"}]}, {"id": "02", "shortDay": "PN", "date": "19.04", "fullDate": "Poniedziałek, 19.04.2027", "area": "Old Town", "note": "Stare Miasto — wszystko jest blisko siebie, bez konieczności jeżdżenia komunikacją.", "anchor": {"id": "edinburgh-castle", "tag": "GŁÓWNY PUNKT", "name": "Edinburgh Castle", "sub": "Castlehill · Old Town", "desc": "Wejście przed południem, najlepiej zostawić sobie na spokojnie 2–3 godziny.", "maps": "https://www.google.com/maps/search/?api=1&query=Edinburgh+Castle+Edinburgh", "spoiler": false}, "spots": [{"id": "the-milkman", "name": "The Milkman", "cat": "Kawa", "desc": "Malutka kawiarnia na Cockburn Street na poranną kawę.", "maps": "https://www.google.com/maps/search/?api=1&query=The+Milkman+Cockburn+Street+Edinburgh"}, {"id": "writers-museum", "name": "The Writers' Museum", "cat": "Muzeum", "desc": "Nieduże, darmowe muzeum szkockich pisarzy w zaułku Lady Stair's Close.", "maps": "https://www.google.com/maps/search/?api=1&query=The+Writers%27+Museum+Lady+Stair%27s+Close+Edinburgh"}, {"id": "victoria-street", "name": "Victoria Street", "cat": "Spacer", "desc": "Zakręcona ulica schodząca z górnego miasta w stronę Grassmarket.", "maps": "https://www.google.com/maps/search/?api=1&query=Victoria+Street+Edinburgh"}, {"id": "oink", "name": "Oink", "cat": "Szybki lunch", "desc": "Prosta, konkretna bułka z pieczoną wieprzowiną na Victoria Street.", "maps": "https://www.google.com/maps/search/?api=1&query=Oink+Victoria+Street+Edinburgh"}, {"id": "makars", "name": "Makars Gourmet Mash Bar", "cat": "Obiad", "desc": "Konkretny szkocki obiad, jeśli chce się usiąść na dłużej.", "maps": "https://www.google.com/maps/search/?api=1&query=Makars+Gourmet+Mash+Bar+Edinburgh"}, {"id": "armchair-books", "name": "Armchair Books", "cat": "Antykwariat", "desc": "Antykwariat przy West Port zapchany książkami po sam sufit.", "maps": "https://www.google.com/maps/search/?api=1&query=Armchair+Books+West+Port+Edinburgh"}, {"id": "marys-milk-bar", "name": "Mary's Milk Bar", "cat": "Deser", "desc": "Rzemieślnicze lody albo gorąca czekolada na Grassmarket.", "maps": "https://www.google.com/maps/search/?api=1&query=Mary%27s+Milk+Bar+Grassmarket+Edinburgh"}, {"id": "vennel", "name": "The Vennel Viewpoint", "cat": "Widok", "desc": "Kamienne schody z dobrym widokiem na zamek, szczególnie pod wieczór.", "maps": "https://www.google.com/maps/search/?api=1&query=The+Vennel+Viewpoint+Edinburgh"}, {"id": "greyfriars", "name": "Greyfriars Kirkyard", "cat": "Spacer", "desc": "Stary, cichy cmentarz w centrum.", "maps": "https://www.google.com/maps/search/?api=1&query=Greyfriars+Kirkyard+Edinburgh"}, {"id": "devils-advocate", "name": "The Devil's Advocate / The Bow Bar", "cat": "Wieczór", "desc": "Whisky albo drink na koniec dnia — pierwszy schowany w zaułku, drugi to klasyczny pub.", "maps": "https://www.google.com/maps/search/?api=1&query=The+Devil%27s+Advocate+Advocate%27s+Close+Edinburgh"}, {"id": "mary-kings-close", "name": "The Real Mary King's Close", "cat": "Na deszcz", "desc": "Podziemne uliczki pod Royal Mile. Dobra opcja przy gorszej pogodzie, wymaga wcześniejszego biletu.", "maps": "https://www.google.com/maps/search/?api=1&query=The+Real+Mary+King%27s+Close+Edinburgh"}, {"id": "national-museum", "name": "National Museum of Scotland", "cat": "Na deszcz", "desc": "Duże, darmowe muzeum z wiktoriańską halą i tarasem widokowym na dachu.", "maps": "https://www.google.com/maps/search/?api=1&query=National+Museum+of+Scotland+Edinburgh"}]}, {"id": "03", "shortDay": "WT", "date": "20.04", "fullDate": "Wtorek, 20.04.2027", "area": "Leith", "note": "Portowa część miasta nad wodą, mniej turystyczna niż centrum. Najprościej dojechać tramwajem z West Endu.", "anchor": {"id": "the-kitchin", "tag": "WIECZÓR UTAJNIONY · LEITH", "hint": "Kolacja nad wodą w dawnym magazynie.", "name": "The Kitchin", "sub": "Commercial Quay · The Shore", "desc": "Kolacja degustacyjna (gwiazdka Michelin) w odnowionym magazynie whisky przy The Shore.", "maps": "https://www.google.com/maps/search/?api=1&query=The+Kitchin+The+Shore+Leith+Edinburgh", "spoiler": true}, "spots": [{"id": "topping-books", "name": "Topping & Company Booksellers", "cat": "Księgarnia", "desc": "Świetna niezależna księgarnia z drabinami, fajny przystanek po drodze do Leith.", "maps": "https://www.google.com/maps/search/?api=1&query=Topping+%26+Company+Booksellers+Edinburgh"}, {"id": "the-shore", "name": "The Shore", "cat": "Spacer", "desc": "Spokojny spacer wzdłuż kanału i portu.", "maps": "https://www.google.com/maps/search/?api=1&query=The+Shore+Leith+Edinburgh"}, {"id": "mimis-bakehouse", "name": "Mimi's Bakehouse", "cat": "Kawa", "desc": "Kawa i wypieki w rodzinnej kawiarni przy samym The Shore.", "maps": "https://www.google.com/maps/search/?api=1&query=Mimi%27s+Bakehouse+The+Shore+Leith+Edinburgh"}, {"id": "the-roseleaf", "name": "The Roseleaf", "cat": "Lunch / Bar", "desc": "Przytulny bar na lekki lunch albo drinka.", "maps": "https://www.google.com/maps/search/?api=1&query=The+Roseleaf+Leith+Edinburgh"}, {"id": "britannia", "name": "Royal Yacht Britannia", "cat": "Na deszcz", "desc": "Dawny królewski jacht przy Ocean Terminal. Opcja pod dach — warto liczyć 2–3 godziny.", "maps": "https://www.google.com/maps/search/?api=1&query=Royal+Yacht+Britannia+Ocean+Terminal+Edinburgh"}]}, {"id": "04", "shortDay": "ŚR", "date": "21.04", "fullDate": "Środa, 21.04.2027", "area": "Rosslyn i okolice", "note": "Krótki wyjazd autobusem na południe od miasta (ok. 40–50 min), a po powrocie luźne popołudnie w Edynburgu.", "anchor": {"id": "rosslyn-chapel", "tag": "GŁÓWNY PUNKT", "name": "Rosslyn Chapel & Roslin Glen", "sub": "Roslin · 45 min autobusem z centrum", "desc": "XV-wieczna kaplica słynąca z rzeźbień i spacer w leśnym wąwozie tuż poniżej.", "maps": "https://www.google.com/maps/search/?api=1&query=Rosslyn+Chapel+Roslin+Scotland", "spoiler": false}, "spots": [{"id": "johnnie-walker", "name": "Johnnie Walker Princes Street", "cat": "Plan B", "desc": "Degustacja whisky w centrum — dobra opcja, gdyby pogoda nie zachęcała do wyjazdu za miasto.", "maps": "https://www.google.com/maps/search/?api=1&query=Johnnie+Walker+Princes+Street+Edinburgh"}, {"id": "meadows", "name": "The Meadows & Bruntsfield", "cat": "Spacer", "desc": "Duży park (w kwietniu często kwitną wiśnie) i kawiarnie w sąsiedniej dzielnicy.", "maps": "https://www.google.com/maps/search/?api=1&query=The+Meadows+Edinburgh"}, {"id": "sheep-heid", "name": "The Sheep Heid Inn", "cat": "Pub / Obiad", "desc": "Jeden z najstarszych pubów w Szkocji w Duddingston, na spokojny obiad.", "maps": "https://www.google.com/maps/search/?api=1&query=The+Sheep+Heid+Inn+Duddingston+Edinburgh"}, {"id": "timberyard", "name": "TIMBERYARD", "cat": "Kolacja", "desc": "Nowoczesna kuchnia szkocka w centrum — świetna opcja na wieczór.", "maps": "https://www.google.com/maps/search/?api=1&query=TIMBERYARD+Lady+Lawson+Street+Edinburgh"}]}, {"id": "05", "shortDay": "CZW", "date": "22.04", "fullDate": "Czwartek, 22.04.2027", "area": "Centrum, galerie i ostatni wieczór", "note": "Ostatni pełny dzień — bez gonitwy, wybór pod pogodę i to, na co akurat będzie ochota.", "anchor": {"id": "witchery", "tag": "WIECZÓR UTAJNIONY · PRZY ZAMKU", "hint": "Kolacja przy świecach na koniec wyjazdu.", "name": "Witchery by the Castle", "sub": "Castlehill · Old Town", "desc": "Kolacja w XVI-wiecznych wnętrzach tuż przy bramie zamku (w odwodzie: TIMBERYARD).", "maps": "https://www.google.com/maps/search/?api=1&query=Witchery+by+the+Castle+Edinburgh", "spoiler": true}, "spots": [{"id": "west-end", "name": "West End", "cat": "Kawa", "desc": "Poranna kawa blisko mieszkania przed ruszeniem do centrum.", "maps": "https://www.google.com/maps/search/?api=1&query=West+End+Edinburgh"}, {"id": "national-gallery", "name": "Scottish National Gallery", "cat": "Galeria", "desc": "Główna galeria sztuki przy Princes Street Gardens (wstęp bezpłatny).", "maps": "https://www.google.com/maps/search/?api=1&query=Scottish+National+Gallery+Edinburgh"}, {"id": "portrait-gallery", "name": "Scottish National Portrait Gallery", "cat": "Galeria", "desc": "Darmowa galeria na Queen Street ze świetnym neogotyckim holem.", "maps": "https://www.google.com/maps/search/?api=1&query=Scottish+National+Portrait+Gallery+Queen+Street+Edinburgh"}, {"id": "princes-gardens", "name": "Princes Street Gardens & Scott Monument", "cat": "Spacer", "desc": "Spacer w dole pod zamkiem, tuż przy centrum.", "maps": "https://www.google.com/maps/search/?api=1&query=Princes+Street+Gardens+Edinburgh"}, {"id": "dunbars-close", "name": "Dunbar's Close Garden", "cat": "Ogród", "desc": "Cichy, ukryty ogród w zaułku przy Royal Mile.", "maps": "https://www.google.com/maps/search/?api=1&query=Dunbar%27s+Close+Garden+Royal+Mile+Edinburgh"}, {"id": "calton-hill", "name": "Calton Hill", "cat": "Widok", "desc": "Krótkie podejście na punkt widokowy z panoramą miasta i zatoki.", "maps": "https://www.google.com/maps/search/?api=1&query=Calton+Hill+Edinburgh"}, {"id": "holyrood-park", "name": "Holyrood Park & Salisbury Crags", "cat": "Wzgórza", "desc": "Spacer po wzgórzach z widokiem na całe miasto, jeśli dopisze pogoda.", "maps": "https://www.google.com/maps/search/?api=1&query=Salisbury+Crags+Edinburgh"}, {"id": "panda-and-sons", "name": "Panda & Sons", "cat": "Wieczór", "desc": "Bar koktajlowy schowany za drzwiami starego zakładu fryzjerskiego na ostatniego drinka.", "maps": "https://www.google.com/maps/search/?api=1&query=Panda+%26+Sons+Queen+Street+Edinburgh"}]}, {"id": "06", "shortDay": "PT", "date": "23.04", "fullDate": "Piątek, 23.04.2027", "area": "Powrót", "note": "Lot FR6618 o 14:15. Na lotnisko najlepiej ruszyć ok. 11:00–11:15 — autobusem Airlink 100 z Shandwick Place albo tramwajem.", "anchor": null, "spots": [{"id": "dean-village-morning", "name": "Dean Village rano", "cat": "Spacer", "desc": "Spokojny spacer koło mieszkania zanim zejdą się ludzie.", "maps": "https://www.google.com/maps/search/?api=1&query=Dean+Village+Edinburgh"}, {"id": "shandwick-place", "name": "Shandwick Place", "cat": "Kawa / Przystanek", "desc": "Ostatnia kawa i coś na szybko przy przystanku na lotnisko.", "maps": "https://www.google.com/maps/search/?api=1&query=Shandwick+Place+Edinburgh"}]}];
+  var STORAGE_KEY = 'edinburgh_iv27_saved_v1';
+  var ADDRESS_TEXT = '10 Dean Path Buildings, Edinburgh, EH4 3AZ';
+  var FLIGHT_DATE = new Date('2027-04-18T06:00:00+02:00').getTime();
 
-    const DAYS = [
-      {
-        id: '01',
-        tab: '01 Nd 18.04',
-        kicker: 'DZIEŃ 01 · ND, 18.04',
-        title: 'Dean Village, Stockbridge i New Town',
-        note: 'Lądowanie o 07:25, wejście do mieszkania od 15:00. Bagaże można zostawić przy Haymarket albo Waverley i spokojnie przejść się po okolicy.',
-        anchor: {
-          spoiler: false,
-          title: 'The Dome (George Street)',
-          desc: 'Wczesny obiad albo popołudniowa herbata w dawnym budynku banku z wielką kopułą.',
-          query: 'The Dome George Street Edinburgh'
-        },
-        spots: [
-          { id: 'd1-1', name: 'Water of Leith Walkway & Stockbridge', desc: 'Spacer wzdłuż rzeki prosto z Dean Village do dzielnicy z piekarniami i małymi sklepami.', query: 'Stockbridge Edinburgh' },
-          { id: 'd1-2', name: 'The Pantry', desc: 'Dobre miejsce na porządne śniadanie w Stockbridge.', query: 'The Pantry Stockbridge Edinburgh' },
-          { id: 'd1-3', name: 'Söderberg', desc: 'Kawa i skandynawskie wypieki po drodze.', query: 'Söderberg Stockbridge Edinburgh' },
-          { id: 'd1-4', name: 'Stockbridge Market', desc: 'Niedzielny targ z lokalnym jedzeniem i drobiazgami.', query: 'Stockbridge Market Edinburgh' },
-          { id: 'd1-5', name: 'Circus Lane', desc: 'Krótka, brukowana uliczka tuż obok głównej ulicy.', query: 'Circus Lane Edinburgh' },
-          { id: 'd1-6', name: 'Royal Botanic Garden', desc: 'Duży ogród na spokojny spacer (tereny zewnętrzne bezpłatne).', query: 'Royal Botanic Garden Edinburgh' },
-          { id: 'd1-7', name: 'Modern One', desc: 'Galeria sztuki nowoczesnej i ogród rzeźb blisko mieszkania.', query: 'National Galleries Scotland Modern One Edinburgh' }
-        ]
-      },
-      {
-        id: '02',
-        tab: '02 Pn 19.04',
-        kicker: 'DZIEŃ 02 · PN, 19.04',
-        title: 'Old Town',
-        note: 'Stare Miasto — wszystko jest blisko siebie, bez dojazdów.',
-        anchor: {
-          spoiler: false,
-          title: 'Edinburgh Castle',
-          desc: 'Wejście przed południem, warto zostawić sobie 2–3 godziny.',
-          query: 'Edinburgh Castle Edinburgh'
-        },
-        spots: [
-          { id: 'd2-1', name: 'The Milkman', desc: 'Malutka kawiarnia na Cockburn Street na poranną kawę.', query: 'The Milkman Cockburn Street Edinburgh' },
-          { id: 'd2-2', name: "The Writers' Museum", desc: "Nieduże, darmowe muzeum szkockich pisarzy w zaułku Lady Stair's Close.", query: "The Writers' Museum Edinburgh" },
-          { id: 'd2-3', name: 'Victoria Street', desc: 'Zakręcona ulica schodząca w stronę Grassmarket.', query: 'Victoria Street Edinburgh' },
-          { id: 'd2-4', name: 'Oink', desc: 'Szybka bułka z pieczoną wieprzowiną na Victoria Street.', query: 'Oink Victoria Street Edinburgh' },
-          { id: 'd2-5', name: 'Makars Gourmet Mash Bar', desc: 'Konkretny szkocki obiad, jeśli chce się usiąść na dłużej.', query: 'Makars Gourmet Mash Bar Edinburgh' },
-          { id: 'd2-6', name: 'Armchair Books', desc: 'Antykwariat przy West Port zapchany książkami po sam sufit.', query: 'Armchair Books West Port Edinburgh' },
-          { id: 'd2-7', name: "Mary's Milk Bar", desc: 'Rzemieślnicze lody albo gorąca czekolada na Grassmarket.', query: "Mary's Milk Bar Grassmarket Edinburgh" },
-          { id: 'd2-8', name: 'The Vennel Viewpoint', desc: 'Kamienne schody z dobrym widokiem na zamek.', query: 'The Vennel Viewpoint Edinburgh' },
-          { id: 'd2-9', name: 'Greyfriars Kirkyard', desc: 'Stary, spokojny cmentarz w samym centrum.', query: 'Greyfriars Kirkyard Edinburgh' },
-          { id: 'd2-10', name: "The Devil's Advocate / The Bow Bar", desc: 'Wieczorna whisky albo drink (pierwszy schowany w zaułku, drugi to klasyczny pub).', query: "The Devil's Advocate Edinburgh" },
-          { id: 'd2-11', name: "The Real Mary King's Close", desc: 'Podziemne uliczki pod Royal Mile, dobra opcja na deszcz (wymaga rezerwacji).', query: "The Real Mary King's Close Edinburgh" },
-          { id: 'd2-12', name: 'National Museum of Scotland', desc: 'Duże, darmowe muzeum z wiktoriańską halą i tarasem, świetne w deszczu.', query: 'National Museum of Scotland Edinburgh' }
-        ]
-      },
-      {
-        id: '03',
-        tab: '03 Wt 20.04',
-        kicker: 'DZIEŃ 03 · WT, 20.04',
-        title: 'Leith',
-        note: 'Portowa część miasta nad wodą, mniej turystyczna niż centrum. Najprościej dojechać tramwajem z West Endu.',
-        anchor: {
-          spoiler: true,
-          hiddenTitle: 'WIECZÓR UTAJNIONY · LEITH',
-          hiddenHint: 'Kolacja nad wodą w dawnym magazynie.',
-          title: 'The Kitchin',
-          desc: 'Kolacja degustacyjna (gwiazdka Michelin) w odnowionym magazynie whisky przy The Shore.',
-          query: 'The Kitchin The Shore Leith Edinburgh'
-        },
-        spots: [
-          { id: 'd3-1', name: 'Topping & Company Booksellers', desc: 'Niezależna księgarnia z drabinami, fajny przystanek po drodze do Leith.', query: 'Topping & Company Booksellers Edinburgh' },
-          { id: 'd3-2', name: 'The Shore', desc: 'Spokojny spacer wzdłuż kanału i portu.', query: 'The Shore Leith Edinburgh' },
-          { id: 'd3-3', name: "Mimi's Bakehouse", desc: 'Kawa i wypieki w rodzinnej kawiarni przy The Shore.', query: "Mimi's Bakehouse The Shore Leith Edinburgh" },
-          { id: 'd3-4', name: 'The Roseleaf', desc: 'Przytulny bar na lekki lunch albo drinka.', query: 'The Roseleaf Leith Edinburgh' },
-          { id: 'd3-5', name: 'Royal Yacht Britannia', desc: 'Dawny królewski jacht przy Ocean Terminal (opcja pod dach na 2–3 godziny).', query: 'Royal Yacht Britannia Edinburgh' }
-        ]
-      },
-      {
-        id: '04',
-        tab: '04 Śr 21.04',
-        kicker: 'DZIEŃ 04 · ŚR, 21.04',
-        title: 'Rosslyn i okolice',
-        note: 'Krótki wyjazd autobusem na południe od miasta (ok. 40–50 min), a po powrocie luźne popołudnie.',
-        anchor: {
-          spoiler: false,
-          title: 'Rosslyn Chapel & Roslin Glen',
-          desc: 'XV-wieczna kaplica słynąca z rzeźbień i spacer w wąwozie tuż poniżej.',
-          query: 'Rosslyn Chapel Roslin Scotland'
-        },
-        spots: [
-          { id: 'd4-1', name: 'Johnnie Walker Princes Street', desc: 'Degustacja whisky w centrum, dobry Plan B gdyby nie chciało się jechać za miasto.', query: 'Johnnie Walker Princes Street Edinburgh' },
-          { id: 'd4-2', name: 'The Meadows & Bruntsfield', desc: 'Park i kawiarnie w sąsiedniej dzielnicy.', query: 'The Meadows Edinburgh' },
-          { id: 'd4-3', name: 'The Sheep Heid Inn', desc: 'Jeden z najstarszych pubów w Szkocji w Duddingston, na spokojny obiad.', query: 'The Sheep Heid Inn Duddingston Edinburgh' },
-          { id: 'd4-4', name: 'TIMBERYARD', desc: 'Nowoczesna kuchnia szkocka w centrum, dobra opcja na kolację.', query: 'TIMBERYARD Lady Lawson Street Edinburgh' }
-        ]
-      },
-      {
-        id: '05',
-        tab: '05 Czw 22.04',
-        kicker: 'DZIEŃ 05 · CZW, 22.04',
-        title: 'Centrum, galerie i ostatni wieczór',
-        note: 'Ostatni pełny dzień — bez gonitwy, wybór pod pogodę i energię.',
-        anchor: {
-          spoiler: true,
-          hiddenTitle: 'WIECZÓR UTAJNIONY · PRZY ZAMKU',
-          hiddenHint: 'Kolacja przy świecach na koniec wyjazdu.',
-          title: 'Witchery by the Castle',
-          desc: 'Kolacja w XVI-wiecznych gotyckich wnętrzach tuż przy bramie zamku (w odwodzie: TIMBERYARD).',
-          query: 'Witchery by the Castle Edinburgh'
-        },
-        spots: [
-          { id: 'd5-1', name: 'West End', desc: 'Poranna kawa blisko mieszkania przed ruszeniem do centrum.', query: 'West End Edinburgh' },
-          { id: 'd5-2', name: 'Scottish National Gallery', desc: 'Główna galeria sztuki przy Princes Street Gardens (wstęp bezpłatny).', query: 'Scottish National Gallery Edinburgh' },
-          { id: 'd5-3', name: 'Scottish National Portrait Gallery', desc: 'Darmowa galeria na Queen Street z neogotyckim holem.', query: 'Scottish National Portrait Gallery Edinburgh' },
-          { id: 'd5-4', name: 'Princes Street Gardens & Scott Monument', desc: 'Spacer w dole pod zamkiem.', query: 'Princes Street Gardens Edinburgh' },
-          { id: 'd5-5', name: "Dunbar's Close Garden", desc: 'Cichy, ukryty ogród w zaułku przy Royal Mile.', query: "Dunbar's Close Garden Edinburgh" },
-          { id: 'd5-6', name: 'Calton Hill', desc: 'Krótkie podejście na punkt widokowy z panoramą miasta i zatoki.', query: 'Calton Hill Edinburgh' },
-          { id: 'd5-7', name: 'Holyrood Park & Salisbury Crags', desc: 'Spacer po wzgórzach z widokiem na miasto, jeśli dopisze pogoda.', query: 'Salisbury Crags Edinburgh' },
-          { id: 'd5-8', name: 'Panda & Sons', desc: 'Bar koktajlowy schowany za drzwiami starego zakładu fryzjerskiego na ostatniego drinka.', query: 'Panda & Sons Queen Street Edinburgh' }
-        ]
-      },
-      {
-        id: '06',
-        tab: '06 Pt 23.04',
-        kicker: 'DZIEŃ 06 · PT, 23.04',
-        title: 'Powrót',
-        note: 'Lot FR6618 o 14:15. Na lotnisko najlepiej ruszyć ok. 11:00–11:15 (Airlink 100 z Shandwick Place albo tramwaj).',
-        anchor: null,
-        spots: [
-          { id: 'd6-1', name: 'Dean Village rano', desc: 'Spokojny spacer koło mieszkania zanim zejdą się turyści.', query: 'Dean Village Edinburgh' },
-          { id: 'd6-2', name: 'Shandwick Place', desc: 'Ostatnia kawa i coś na szybko przy przystanku na lotnisko.', query: 'Shandwick Place Edinburgh' }
-        ]
-      }
-    ];
+  var state = {
+    activeDayIndex: 0,
+    savedIds: [],
+    revealedSpoilers: {},
+    openSpots: {}
+  };
 
-    /* ==========================================================================
-       STATE & PERSISTENCE
-       ========================================================================== */
-    const STORAGE_KEY = 'edi_2027_saved_v5';
-    let activeDayId = '01';
-    const revealedSpoilers = new Set();
-    const expandedSpots = new Set();
-
-    function loadSaved() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        return new Set(raw ? JSON.parse(raw) : []);
-      } catch (e) {
-        return new Set();
-      }
-    }
-
-    function persistSaved(set) {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(Array.from(set)));
-      } catch (e) {}
-    }
-
-    const savedSpots = loadSaved();
-
-    /* ==========================================================================
-       1. COVER SCREEN BUTTON
-       ========================================================================== */
-    const coverEl = document.getElementById('cover');
-    const mainContentEl = document.getElementById('main-content');
-    const openCoverBtn = document.getElementById('open-cover-btn');
-
-    openCoverBtn.addEventListener('click', () => {
-      coverEl.classList.add('is-opened');
-      mainContentEl.classList.add('is-visible');
-      document.body.classList.remove('is-locked');
-      setTimeout(() => {
-        coverEl.classList.add('is-done');
-      }, 900);
-    });
-
-    /* ==========================================================================
-       2. LIVE COUNTDOWN (2027-04-18T06:00:00+02:00)
-       ========================================================================== */
-    function initCountdown() {
-      const target = new Date('2027-04-18T06:00:00+02:00').getTime();
-      const cdEl = document.getElementById('countdown');
-
-      function update() {
-        const diff = Math.max(0, target - Date.now());
-        const d = String(Math.floor(diff / 86400000)).padStart(2, '0');
-        const h = String(Math.floor((diff / 3600000) % 24)).padStart(2, '0');
-        const m = String(Math.floor((diff / 60000) % 60)).padStart(2, '0');
-        const s = String(Math.floor((diff / 1000) % 60)).padStart(2, '0');
-        cdEl.textContent = `${d}d · ${h}h · ${m}m · ${s}s`;
-      }
-
-      update();
-      setInterval(update, 1000);
-    }
-
-    /* ==========================================================================
-       4. ADDRESS BLOCK ACTIONS
-       ========================================================================== */
-    function initAddressBlock() {
-      const mapsLink = document.getElementById('address-maps-link');
-      const copyBtn = document.getElementById('copy-address-btn');
-      mapsLink.href = buildMapsUrl(ADDRESS_TEXT);
-
-      let resetTimer = null;
-      copyBtn.addEventListener('click', () => {
-        const ta = document.createElement('textarea');
-        ta.value = ADDRESS_TEXT;
-        ta.setAttribute('readonly', '');
-        ta.style.position = 'fixed';
-        ta.style.opacity = '0';
-        document.body.appendChild(ta);
-        ta.select();
-        try {
-          document.execCommand('copy');
-        } catch (err) {}
-        document.body.removeChild(ta);
-
-        copyBtn.textContent = 'Skopiowano';
-        copyBtn.classList.add('is-active');
-        clearTimeout(resetTimer);
-        resetTimer = setTimeout(() => {
-          copyBtn.textContent = 'Kopiuj adres';
-          copyBtn.classList.remove('is-active');
-        }, 1800);
-      });
-    }
-
-    /* ==========================================================================
-       5. DAY TABS, ANCHOR CARD & ACCORDION SPOTS
-       ========================================================================== */
-    const tabsEl = document.getElementById('day-tabs');
-    const dayViewEl = document.getElementById('day-view');
-    const savedCountEl = document.getElementById('saved-count');
-
-    function updateSavedCount() {
-      savedCountEl.textContent = String(savedSpots.size);
-    }
-
-    function renderTabs() {
-      tabsEl.innerHTML = '';
-      DAYS.forEach((day) => {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.role = 'tab';
-        btn.className = `day-tab mono ${activeDayId === day.id ? 'is-active' : ''}`;
-        btn.setAttribute('aria-selected', activeDayId === day.id ? 'true' : 'false');
-        btn.textContent = day.tab;
-        btn.addEventListener('click', () => {
-          activeDayId = day.id;
-          renderTabs();
-          renderActiveDay();
-        });
-        tabsEl.appendChild(btn);
-      });
-    }
-
-    function renderActiveDay() {
-      const day = DAYS.find((d) => d.id === activeDayId);
-      if (!day) return;
-
-      let anchorHTML = '';
-      if (day.anchor) {
-        if (day.anchor.spoiler) {
-          const isRevealed = revealedSpoilers.has(day.id);
-          anchorHTML = `
-            <div class="anchor-card anchor-card--spoiler">
-              <div class="anchor-kicker mono">${day.anchor.hiddenTitle}</div>
-              ${
-                !isRevealed
-                  ? `<p class="anchor-desc">${day.anchor.hiddenHint}</p>`
-                  : `
-                    <div class="spoiler-revealed">
-                      <div class="spoiler-revealed-title">${day.anchor.title}</div>
-                      <p class="spoiler-revealed-desc">${day.anchor.desc}</p>
-                      <a href="${buildMapsUrl(day.anchor.query)}" target="_blank" rel="noopener noreferrer" class="action-btn action-btn--paper">
-                        Google Maps ↗
-                      </a>
-                    </div>
-                  `
-              }
-              <div style="margin-top: 14px;">
-                <button type="button" class="action-btn" data-toggle-spoiler="${day.id}">
-                  ${isRevealed ? 'Ukryj' : 'Odkryj spoiler'}
-                </button>
-              </div>
-            </div>
-          `;
-        } else {
-          anchorHTML = `
-            <div class="anchor-card">
-              <div class="anchor-kicker mono">GŁÓWNY PUNKT DNIA</div>
-              <h3 class="anchor-title">${day.anchor.title}</h3>
-              <p class="anchor-desc">${day.anchor.desc}</p>
-              <a href="${buildMapsUrl(day.anchor.query)}" target="_blank" rel="noopener noreferrer" class="action-btn">
-                Google Maps ↗
-              </a>
-            </div>
-          `;
+  // Safe storage helpers (never throw in sandboxed iframes or private mode)
+  function loadSaved() {
+    try {
+      var raw = window.localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        var parsed = JSON.parse(raw);
+        if (Array.isArray(parsed)) {
+          state.savedIds = parsed;
         }
       }
-
-      const spotsHTML = day.spots
-        .map((spot) => {
-          const isOpen = expandedSpots.has(spot.id);
-          const isSaved = savedSpots.has(spot.id);
-          return `
-            <div class="spot-item ${isOpen ? 'is-open' : ''} ${isSaved ? 'is-saved' : ''}" data-spot-row="${spot.id}">
-              <button
-                type="button"
-                class="spot-trigger"
-                data-toggle-spot="${spot.id}"
-                aria-expanded="${isOpen ? 'true' : 'false'}"
-              >
-                <span class="spot-name-wrap">
-                  <span class="spot-dot" aria-hidden="true"></span>
-                  <span class="spot-name">${spot.name}</span>
-                </span>
-                <svg class="spot-chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true">
-                  <path d="M4 6l4 4 4-4" />
-                </svg>
-              </button>
-              <div class="spot-panel">
-                <div class="spot-panel-inner">
-                  <div class="spot-panel-body">
-                    <p class="spot-desc">${spot.desc}</p>
-                    <div class="spot-actions">
-                      <a href="${buildMapsUrl(spot.query)}" target="_blank" rel="noopener noreferrer" class="action-btn">
-                        Google Maps ↗
-                      </a>
-                      <button
-                        type="button"
-                        class="action-btn ${isSaved ? 'is-active' : ''}"
-                        data-save-spot="${spot.id}"
-                      >
-                        ${isSaved ? 'Zapisano' : 'Zapisz'}
-                      </button>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          `;
-        })
-        .join('');
-
-      dayViewEl.innerHTML = `
-        <div class="day-head">
-          <div class="day-kicker mono">${day.kicker}</div>
-          <h2 class="day-title">${day.title}</h2>
-          <p class="day-note">${day.note}</p>
-        </div>
-
-        ${anchorHTML}
-
-        <div class="spots-head mono">
-          <span>W OKOLICY</span>
-          <span>${day.spots.length}</span>
-        </div>
-        <div class="spots-list">
-          ${spotsHTML}
-        </div>
-      `;
-
-      bindDayEvents();
+    } catch (e) {
+      state.savedIds = [];
     }
+  }
 
-    function bindDayEvents() {
-      const spoilerBtn = dayViewEl.querySelector('[data-toggle-spoiler]');
-      if (spoilerBtn) {
-        spoilerBtn.addEventListener('click', () => {
-          const id = spoilerBtn.getAttribute('data-toggle-spoiler');
-          if (revealedSpoilers.has(id)) {
-            revealedSpoilers.delete(id);
-          } else {
-            revealedSpoilers.add(id);
-          }
-          renderActiveDay();
-        });
+  function persistSaved() {
+    try {
+      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state.savedIds));
+    } catch (e) {
+      // Fallback to in-memory only
+    }
+  }
+
+  function isSaved(id) {
+    return state.savedIds.indexOf(id) !== -1;
+  }
+
+  function toggleSaved(id) {
+    var idx = state.savedIds.indexOf(id);
+    if (idx === -1) {
+      state.savedIds.push(id);
+    } else {
+      state.savedIds.splice(idx, 1);
+    }
+    persistSaved();
+    updateSavedCount();
+    renderDayContent();
+    renderDrawer();
+  }
+
+  function getPlaceById(id) {
+    for (var i = 0; i < DAYS.length; i++) {
+      var d = DAYS[i];
+      if (d.anchor && d.anchor.id === id) {
+        return {
+          id: d.anchor.id,
+          name: d.anchor.name,
+          maps: d.anchor.maps,
+          dayLabel: 'DZIEŃ ' + d.id + ' · ' + d.date
+        };
       }
-
-      dayViewEl.querySelectorAll('[data-toggle-spot]').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const id = btn.getAttribute('data-toggle-spot');
-          const row = btn.closest('.spot-item');
-          const willOpen = !expandedSpots.has(id);
-
-          if (willOpen) {
-            expandedSpots.add(id);
-            row.classList.add('is-open');
-            btn.setAttribute('aria-expanded', 'true');
-          } else {
-            expandedSpots.delete(id);
-            row.classList.remove('is-open');
-            btn.setAttribute('aria-expanded', 'false');
-          }
-        });
-      });
-
-      dayViewEl.querySelectorAll('[data-save-spot]').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const id = btn.getAttribute('data-save-spot');
-          const row = btn.closest('.spot-item');
-
-          if (savedSpots.has(id)) {
-            savedSpots.delete(id);
-            btn.classList.remove('is-active');
-            btn.textContent = 'Zapisz';
-            row.classList.remove('is-saved');
-          } else {
-            savedSpots.add(id);
-            btn.classList.add('is-active');
-            btn.textContent = 'Zapisano';
-            row.classList.add('is-saved');
-          }
-
-          persistSaved(savedSpots);
-          updateSavedCount();
-          renderDrawer();
-        });
-      });
-    }
-
-    /* ==========================================================================
-       SAVED PLACES DRAWER
-       ========================================================================== */
-    const drawer = document.getElementById('drawer');
-    const drawerBackdrop = document.getElementById('drawer-backdrop');
-    const drawerBody = document.getElementById('drawer-body');
-    const openDrawerBtn = document.getElementById('open-drawer-btn');
-    const closeDrawerBtn = document.getElementById('close-drawer-btn');
-
-    function openDrawer() {
-      renderDrawer();
-      drawer.classList.add('is-open');
-      drawerBackdrop.classList.add('is-open');
-      drawer.setAttribute('aria-hidden', 'false');
-    }
-
-    function closeDrawer() {
-      drawer.classList.remove('is-open');
-      drawerBackdrop.classList.remove('is-open');
-      drawer.setAttribute('aria-hidden', 'true');
-    }
-
-    function renderDrawer() {
-      const items = [];
-      DAYS.forEach((day) => {
-        day.spots.forEach((spot) => {
-          if (savedSpots.has(spot.id)) {
-            items.push({ dayTab: day.tab, ...spot });
-          }
-        });
-      });
-
-      if (items.length === 0) {
-        drawerBody.innerHTML = `
-          <p class="drawer-empty">
-            Brak zapisanych miejsc. Rozwiń dowolną propozycję w planie i kliknij „Zapisz”.
-          </p>
-        `;
-        return;
+      for (var j = 0; j < d.spots.length; j++) {
+        if (d.spots[j].id === id) {
+          return {
+            id: d.spots[j].id,
+            name: d.spots[j].name,
+            maps: d.spots[j].maps,
+            dayLabel: 'DZIEŃ ' + d.id + ' · ' + d.date
+          };
+        }
       }
+    }
+    return null;
+  }
 
-      drawerBody.innerHTML = items
-        .map(
-          (item) => `
-          <div class="drawer-item">
-            <div>
-              <div class="drawer-item-day mono">${item.dayTab}</div>
-              <div class="drawer-item-name">${item.name}</div>
-              <a href="${buildMapsUrl(item.query)}" target="_blank" rel="noopener noreferrer" class="drawer-item-link mono">
-                Google Maps ↗
-              </a>
-            </div>
-            <button type="button" class="drawer-remove mono" data-remove-id="${item.id}">Usuń</button>
-          </div>
-        `
-        )
-        .join('');
+  // DOM references
+  var coverEl = document.getElementById('cover');
+  var openBtn = document.getElementById('openBtn');
+  var backTopBtn = document.getElementById('backTopBtn');
+  var backFootBtn = document.getElementById('backFootBtn');
+  var countdownEl = document.getElementById('countdown');
+  var copyAddressBtn = document.getElementById('copyAddressBtn');
+  var dayTabsEl = document.getElementById('dayTabs');
+  var dayContentEl = document.getElementById('dayContent');
+  var savedCountEl = document.getElementById('savedCount');
+  var openDrawerBtn = document.getElementById('openDrawerBtn');
+  var closeDrawerBtn = document.getElementById('closeDrawerBtn');
+  var drawerEl = document.getElementById('drawer');
+  var drawerBackdropEl = document.getElementById('drawerBackdrop');
+  var drawerBodyEl = document.getElementById('drawerBody');
 
-      drawerBody.querySelectorAll('[data-remove-id]').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const id = btn.getAttribute('data-remove-id');
-          savedSpots.delete(id);
-          persistSaved(savedSpots);
-          updateSavedCount();
-          renderActiveDay();
-          renderDrawer();
-        });
+  // Cover open / close
+  function openMain() {
+    coverEl.classList.add('is-hidden');
+    document.body.classList.remove('cover-active');
+    window.scrollTo(0, 0);
+  }
+
+  function showCover() {
+    closeDrawer();
+    window.scrollTo(0, 0);
+    coverEl.classList.remove('is-hidden');
+    document.body.classList.add('cover-active');
+  }
+
+  openBtn.addEventListener('click', openMain);
+  backTopBtn.addEventListener('click', showCover);
+  backFootBtn.addEventListener('click', showCover);
+
+  // Countdown
+  function pad2(num) {
+    return num < 10 ? '0' + num : String(num);
+  }
+
+  function updateCountdown() {
+    var now = Date.now();
+    var diff = FLIGHT_DATE - now;
+    if (diff <= 0) {
+      countdownEl.textContent = 'W DRODZE · EDYNBURG';
+      return;
+    }
+    var totalSec = Math.floor(diff / 1000);
+    var days = Math.floor(totalSec / 86400);
+    var hours = Math.floor((totalSec % 86400) / 3600);
+    var mins = Math.floor((totalSec % 3600) / 60);
+    var secs = totalSec % 60;
+    countdownEl.textContent = days + 'D · ' + pad2(hours) + 'H · ' + pad2(mins) + 'M · ' + pad2(secs) + 'S';
+  }
+
+  // Copy address with reliable fallback
+  function markCopied() {
+    copyAddressBtn.textContent = 'SKOPIOWANO';
+    copyAddressBtn.classList.add('is-done');
+    window.setTimeout(function () {
+      copyAddressBtn.textContent = 'KOPIUJ ADRES';
+      copyAddressBtn.classList.remove('is-done');
+    }, 1800);
+  }
+
+  copyAddressBtn.addEventListener('click', function () {
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+      navigator.clipboard.writeText(ADDRESS_TEXT).then(markCopied).catch(function () {
+        fallbackCopy(ADDRESS_TEXT);
       });
+    } else {
+      fallbackCopy(ADDRESS_TEXT);
+    }
+  });
+
+  function fallbackCopy(text) {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      markCopied();
+    } catch (e) {
+      // Ignore if blocked
+    }
+  }
+
+  // Drawer
+  function openDrawer() {
+    renderDrawer();
+    drawerEl.classList.add('is-open');
+    drawerBackdropEl.classList.add('is-open');
+  }
+
+  function closeDrawer() {
+    drawerEl.classList.remove('is-open');
+    drawerBackdropEl.classList.remove('is-open');
+  }
+
+  openDrawerBtn.addEventListener('click', openDrawer);
+  closeDrawerBtn.addEventListener('click', closeDrawer);
+  drawerBackdropEl.addEventListener('click', closeDrawer);
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') {
+      closeDrawer();
+    }
+  });
+
+  function updateSavedCount() {
+    savedCountEl.textContent = String(state.savedIds.length);
+  }
+
+  function renderDrawer() {
+    drawerBodyEl.innerHTML = '';
+    if (state.savedIds.length === 0) {
+      var empty = document.createElement('p');
+      empty.className = 'drawer-empty';
+      empty.textContent = 'Nic tu jeszcze nie ma. Rozwiń dowolne miejsce w planie i kliknij „Zapisz”, żeby mieć je pod ręką.';
+      drawerBodyEl.appendChild(empty);
+      return;
     }
 
-    openDrawerBtn.addEventListener('click', openDrawer);
-    closeDrawerBtn.addEventListener('click', closeDrawer);
-    drawerBackdrop.addEventListener('click', closeDrawer);
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') closeDrawer();
-    });
+    for (var i = 0; i < state.savedIds.length; i++) {
+      var place = getPlaceById(state.savedIds[i]);
+      if (!place) continue;
 
-    /* ==========================================================================
-       INIT
-       ========================================================================== */
-    document.addEventListener('DOMContentLoaded', () => {
-      initCountdown();
-      initAddressBlock();
-      updateSavedCount();
+      var row = document.createElement('div');
+      row.className = 'drawer-item';
+
+      var dayMeta = document.createElement('div');
+      dayMeta.className = 'drawer-item-day';
+      dayMeta.textContent = place.dayLabel;
+
+      var nameEl = document.createElement('div');
+      nameEl.className = 'drawer-item-name';
+      nameEl.textContent = place.name;
+
+      var actions = document.createElement('div');
+      actions.className = 'drawer-item-actions';
+
+      var mapLink = document.createElement('a');
+      mapLink.className = 'action-btn';
+      mapLink.href = place.maps;
+      mapLink.target = '_blank';
+      mapLink.rel = 'noopener noreferrer';
+      mapLink.textContent = 'GOOGLE MAPS ↗';
+
+      var removeBtn = document.createElement('button');
+      removeBtn.type = 'button';
+      removeBtn.className = 'action-btn';
+      removeBtn.textContent = 'USUŃ';
+      removeBtn.setAttribute('data-remove-id', place.id);
+
+      actions.appendChild(mapLink);
+      actions.appendChild(removeBtn);
+
+      row.appendChild(dayMeta);
+      row.appendChild(nameEl);
+      row.appendChild(actions);
+      drawerBodyEl.appendChild(row);
+    }
+  }
+
+  drawerBodyEl.addEventListener('click', function (e) {
+    var btn = e.target.closest('[data-remove-id]');
+    if (!btn) return;
+    toggleSaved(btn.getAttribute('data-remove-id'));
+  });
+
+  // Render Tabs
+  function renderTabs() {
+    dayTabsEl.innerHTML = '';
+    for (var i = 0; i < DAYS.length; i++) {
+      var d = DAYS[i];
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'day-tab' + (i === state.activeDayIndex ? ' is-active' : '');
+      btn.setAttribute('role', 'tab');
+      btn.setAttribute('aria-selected', i === state.activeDayIndex ? 'true' : 'false');
+      btn.setAttribute('data-day-index', String(i));
+
+      var num = document.createElement('span');
+      num.className = 'tab-num';
+      num.textContent = 'DZIEŃ ' + d.id;
+
+      var dt = document.createElement('span');
+      dt.className = 'tab-date';
+      dt.textContent = d.shortDay + ' ' + d.date;
+
+      btn.appendChild(num);
+      btn.appendChild(dt);
+      dayTabsEl.appendChild(btn);
+    }
+  }
+
+  dayTabsEl.addEventListener('click', function (e) {
+    var tab = e.target.closest('[data-day-index]');
+    if (!tab) return;
+    var nextIdx = parseInt(tab.getAttribute('data-day-index'), 10);
+    if (!isNaN(nextIdx) && nextIdx >= 0 && nextIdx < DAYS.length) {
+      state.activeDayIndex = nextIdx;
       renderTabs();
-      renderActiveDay();
-    });
-  </script>
+      renderDayContent();
+    }
+  });
+
+  // Render Active Day
+  function renderDayContent() {
+    var day = DAYS[state.activeDayIndex];
+    dayContentEl.innerHTML = '';
+
+    // Header
+    var header = document.createElement('div');
+    header.className = 'day-header';
+
+    var dateFull = document.createElement('div');
+    dateFull.className = 'day-date-full';
+    dateFull.textContent = 'DZIEŃ ' + day.id + ' · ' + day.fullDate;
+
+    var title = document.createElement('h2');
+    title.className = 'day-title';
+    title.textContent = day.area;
+
+    var note = document.createElement('p');
+    note.className = 'day-note';
+    note.textContent = day.note;
+
+    header.appendChild(dateFull);
+    header.appendChild(title);
+    header.appendChild(note);
+    dayContentEl.appendChild(header);
+
+    // Anchor / Spoiler card
+    if (day.anchor) {
+      var a = day.anchor;
+      var isLocked = a.spoiler && !state.revealedSpoilers[a.id];
+
+      var card = document.createElement('div');
+      card.className = 'anchor-card' + (isLocked ? ' is-spoiler-locked' : '');
+
+      var topRow = document.createElement('div');
+      topRow.className = 'anchor-top';
+
+      var tag = document.createElement('span');
+      tag.className = 'anchor-tag';
+      tag.textContent = a.tag;
+      topRow.appendChild(tag);
+
+      if (a.spoiler && !isLocked) {
+        var hideBtn = document.createElement('button');
+        hideBtn.type = 'button';
+        hideBtn.className = 'action-btn';
+        hideBtn.textContent = 'UKRYJ';
+        hideBtn.setAttribute('data-toggle-spoiler', a.id);
+        topRow.appendChild(hideBtn);
+      }
+
+      card.appendChild(topRow);
+
+      if (isLocked) {
+        var hint = document.createElement('p');
+        hint.className = 'spoiler-hint';
+        hint.textContent = a.hint;
+
+        var revealBtn = document.createElement('button');
+        revealBtn.type = 'button';
+        revealBtn.className = 'spoiler-btn';
+        revealBtn.textContent = 'ODKRYJ SPOILER';
+        revealBtn.setAttribute('data-toggle-spoiler', a.id);
+
+        card.appendChild(hint);
+        card.appendChild(revealBtn);
+      } else {
+        var aName = document.createElement('div');
+        aName.className = 'anchor-name';
+        aName.textContent = a.name;
+
+        var aSub = document.createElement('div');
+        aSub.className = 'anchor-sub';
+        aSub.textContent = a.sub;
+
+        var aDesc = document.createElement('p');
+        aDesc.className = 'anchor-desc';
+        aDesc.textContent = a.desc;
+
+        var aActions = document.createElement('div');
+        aActions.className = 'anchor-actions';
+
+        var aMap = document.createElement('a');
+        aMap.className = 'action-btn';
+        aMap.href = a.maps;
+        aMap.target = '_blank';
+        aMap.rel = 'noopener noreferrer';
+        aMap.textContent = 'GOOGLE MAPS ↗';
+
+        var aSave = document.createElement('button');
+        aSave.type = 'button';
+        var aSaved = isSaved(a.id);
+        aSave.className = 'action-btn' + (aSaved ? ' is-done' : '');
+        aSave.textContent = aSaved ? 'ZAPISANO ✓' : 'ZAPISZ';
+        aSave.setAttribute('data-save-id', a.id);
+
+        aActions.appendChild(aMap);
+        aActions.appendChild(aSave);
+
+        card.appendChild(aName);
+        card.appendChild(aSub);
+        card.appendChild(aDesc);
+        card.appendChild(aActions);
+      }
+
+      dayContentEl.appendChild(card);
+    }
+
+    // Spots list
+    var listLabel = document.createElement('div');
+    listLabel.className = 'spots-label';
+    listLabel.textContent = 'W OKOLICY · LUŹNE PROPOZYCJE (' + day.spots.length + ')';
+    dayContentEl.appendChild(listLabel);
+
+    var list = document.createElement('div');
+    list.className = 'spots-list';
+
+    for (var i = 0; i < day.spots.length; i++) {
+      var spot = day.spots[i];
+      var isOpen = !!state.openSpots[spot.id];
+      var item = document.createElement('div');
+      item.className = 'spot-item' + (isOpen ? ' is-open' : '');
+      item.setAttribute('data-spot-id', spot.id);
+
+      var trigger = document.createElement('button');
+      trigger.type = 'button';
+      trigger.className = 'spot-trigger';
+      trigger.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+
+      var sName = document.createElement('span');
+      sName.className = 'spot-name';
+      sName.textContent = spot.name;
+
+      var sCat = document.createElement('span');
+      sCat.className = 'spot-cat';
+      sCat.textContent = spot.cat;
+
+      var sPlus = document.createElement('span');
+      sPlus.className = 'spot-plus';
+      sPlus.textContent = isOpen ? '−' : '+';
+
+      trigger.appendChild(sName);
+      trigger.appendChild(sCat);
+      trigger.appendChild(sPlus);
+
+      var panel = document.createElement('div');
+      panel.className = 'spot-panel';
+
+      var sDesc = document.createElement('p');
+      sDesc.className = 'spot-desc';
+      sDesc.textContent = spot.desc;
+
+      var sActions = document.createElement('div');
+      sActions.className = 'spot-actions';
+
+      var sMap = document.createElement('a');
+      sMap.className = 'action-btn';
+      sMap.href = spot.maps;
+      sMap.target = '_blank';
+      sMap.rel = 'noopener noreferrer';
+      sMap.textContent = 'GOOGLE MAPS ↗';
+
+      var sSave = document.createElement('button');
+      sSave.type = 'button';
+      var savedFlag = isSaved(spot.id);
+      sSave.className = 'action-btn' + (savedFlag ? ' is-done' : '');
+      sSave.textContent = savedFlag ? 'ZAPISANO ✓' : 'ZAPISZ';
+      sSave.setAttribute('data-save-id', spot.id);
+
+      sActions.appendChild(sMap);
+      sActions.appendChild(sSave);
+
+      panel.appendChild(sDesc);
+      panel.appendChild(sActions);
+
+      item.appendChild(trigger);
+      item.appendChild(panel);
+      list.appendChild(item);
+    }
+
+    dayContentEl.appendChild(list);
+
+    // Bottom Prev / Next Day navigation
+    var nav = document.createElement('div');
+    nav.className = 'day-nav';
+
+    var prevBtn = document.createElement('button');
+    prevBtn.type = 'button';
+    prevBtn.className = 'day-nav-btn';
+    if (state.activeDayIndex > 0) {
+      var prevDay = DAYS[state.activeDayIndex - 1];
+      prevBtn.textContent = '← DZIEŃ ' + prevDay.id + ' (' + prevDay.date + ')';
+      prevBtn.setAttribute('data-go-day', String(state.activeDayIndex - 1));
+    } else {
+      prevBtn.textContent = '← POPRZEDNI';
+      prevBtn.disabled = true;
+    }
+
+    var nextBtn = document.createElement('button');
+    nextBtn.type = 'button';
+    nextBtn.className = 'day-nav-btn';
+    if (state.activeDayIndex < DAYS.length - 1) {
+      var nextDay = DAYS[state.activeDayIndex + 1];
+      nextBtn.textContent = 'DZIEŃ ' + nextDay.id + ' (' + nextDay.date + ') →';
+      nextBtn.setAttribute('data-go-day', String(state.activeDayIndex + 1));
+    } else {
+      nextBtn.textContent = 'NASTĘPNY →';
+      nextBtn.disabled = true;
+    }
+
+    nav.appendChild(prevBtn);
+    nav.appendChild(nextBtn);
+    dayContentEl.appendChild(nav);
+  }
+
+  // Delegated interactions inside dayContent
+  dayContentEl.addEventListener('click', function (e) {
+    var spoilerBtn = e.target.closest('[data-toggle-spoiler]');
+    if (spoilerBtn) {
+      var sid = spoilerBtn.getAttribute('data-toggle-spoiler');
+      state.revealedSpoilers[sid] = !state.revealedSpoilers[sid];
+      renderDayContent();
+      return;
+    }
+
+    var saveBtn = e.target.closest('[data-save-id]');
+    if (saveBtn) {
+      toggleSaved(saveBtn.getAttribute('data-save-id'));
+      return;
+    }
+
+    var goBtn = e.target.closest('[data-go-day]');
+    if (goBtn) {
+      var targetIdx = parseInt(goBtn.getAttribute('data-go-day'), 10);
+      if (!isNaN(targetIdx) && targetIdx >= 0 && targetIdx < DAYS.length) {
+        state.activeDayIndex = targetIdx;
+        renderTabs();
+        renderDayContent();
+        dayTabsEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+      return;
+    }
+
+    var trigger = e.target.closest('.spot-trigger');
+    if (trigger) {
+      var item = trigger.parentElement;
+      var spotId = item.getAttribute('data-spot-id');
+      var opened = item.classList.toggle('is-open');
+      if (spotId) {
+        state.openSpots[spotId] = opened;
+      }
+      trigger.setAttribute('aria-expanded', opened ? 'true' : 'false');
+      var plus = trigger.querySelector('.spot-plus');
+      if (plus) {
+        plus.textContent = opened ? '−' : '+';
+      }
+    }
+  });
+
+  // Init
+  loadSaved();
+  updateSavedCount();
+  renderTabs();
+  renderDayContent();
+  updateCountdown();
+  window.setInterval(updateCountdown, 1000);
+})();
+</script>
 </body>
 </html>
