@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
   <title>I dwell in Possibility – Edynburg 2027</title>
 
-  <!-- Google Fonts: Cormorant Garamond (tylko cytat), Inter (UI), IBM Plex Mono (dane techniczne) -->
+  <!-- Google Fonts: Cormorant Garamond (wyłącznie cytat), Inter (UI), IBM Plex Mono (dane techniczne) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
@@ -22,7 +22,7 @@
       --hairline-strong: rgba(234, 228, 215, 0.34);
 
       --ink: #EAE4D7;
-      --ink-muted: rgba(234, 228, 215, 0.6);
+      --ink-muted: rgba(234, 228, 215, 0.62);
       --ink-faint: rgba(234, 228, 215, 0.38);
       --accent: #C49A45;
       --accent-soft: rgba(196, 154, 69, 0.14);
@@ -85,8 +85,7 @@
     }
 
     button:focus-visible,
-    a:focus-visible,
-    [tabindex="0"]:focus-visible {
+    a:focus-visible {
       outline: 1px solid var(--accent);
       outline-offset: 3px;
     }
@@ -112,7 +111,7 @@
     }
 
     /* ==========================================================================
-       1. OPENING COVER (ARCHIVAL FOLDER)
+       1. COVER SCREEN (NO SLIDER — CLEAN EDITORIAL BUTTON)
        ========================================================================== */
     .cover {
       position: fixed;
@@ -124,8 +123,8 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      padding: 20px;
-      transition: transform 0.95s var(--ease-heavy), opacity 0.65s var(--ease-out);
+      padding: 24px 20px;
+      transition: transform 0.85s var(--ease-heavy), opacity 0.6s var(--ease-out);
       will-change: transform, opacity;
     }
 
@@ -194,24 +193,24 @@
       align-items: center;
       font-size: 10px;
       color: var(--ink-muted);
-      padding: 6px 4px;
+      padding: 4px 2px;
     }
 
     .cover-center {
       width: 100%;
       max-width: 680px;
       margin: 0 auto;
-      text-align: left;
+      text-align: center;
     }
 
     .cover-quote {
       font-family: var(--font-serif);
       font-weight: 300;
-      font-size: clamp(2.6rem, 9vw, 5.5rem);
-      line-height: 0.98;
+      font-size: clamp(2.5rem, 9.5vw, 5.4rem);
+      line-height: 1.02;
       letter-spacing: -0.02em;
       color: var(--ink);
-      margin-bottom: 24px;
+      margin-bottom: 28px;
     }
 
     .cover-divider {
@@ -224,76 +223,36 @@
       color: var(--ink-muted);
     }
 
-    /* Tactile archival cream paper band with perforation dots */
     .cover-bottom {
       width: 100%;
       max-width: 680px;
       margin: 0 auto;
-      padding-bottom: 8px;
+      display: flex;
+      justify-content: center;
+      padding-bottom: 12px;
     }
 
-    .tear-track {
-      position: relative;
-      width: 100%;
-      height: 52px;
-      background-color: var(--paper);
-      color: var(--paper-ink);
-      display: flex;
+    .cover-open-btn {
+      display: inline-flex;
       align-items: center;
       justify-content: center;
-      cursor: grab;
-      user-select: none;
-      touch-action: pan-y;
-      overflow: hidden;
-      border-top: 2px dotted var(--bg);
-      border-bottom: 2px dotted var(--bg);
-    }
-
-    .tear-track:active {
-      cursor: grabbing;
-    }
-
-    .tear-fill {
-      position: absolute;
-      left: 0;
-      top: 0;
-      bottom: 0;
-      width: 0%;
-      background-color: var(--accent);
-      opacity: 0.28;
-      pointer-events: none;
-      transition: width 0.05s linear;
-    }
-
-    .tear-track.is-cutting .tear-fill {
-      width: 100% !important;
-      transition: width 0.35s var(--ease-heavy);
-    }
-
-    .tear-handle {
-      position: absolute;
-      left: 0;
-      top: 0;
-      bottom: 0;
-      width: 44px;
-      background-color: var(--paper-ink);
-      color: var(--paper);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      z-index: 2;
-      will-change: transform;
-    }
-
-    .tear-label {
-      position: relative;
-      z-index: 1;
-      font-size: 10px;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 11px;
       font-weight: 500;
-      letter-spacing: 0.09em;
-      padding-left: 44px;
-      padding-right: 12px;
-      text-align: center;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink);
+      border: 1px solid var(--ink);
+      padding: 15px 38px;
+      min-width: 180px;
+      background-color: transparent;
+      transition: background-color 0.22s var(--ease-out), color 0.22s var(--ease-out), transform 0.15s ease;
+    }
+
+    .cover-open-btn:hover,
+    .cover-open-btn:active {
+      background-color: var(--paper);
       color: var(--paper-ink);
     }
 
@@ -315,7 +274,7 @@
       display: grid;
       grid-template-columns: auto 1fr auto;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       padding-top: 8px;
       padding-bottom: 8px;
     }
@@ -352,10 +311,10 @@
       color: var(--accent);
     }
 
-    @media (max-width: 460px) {
-      .topbar-brand { font-size: 9px; }
+    @media (max-width: 440px) {
+      .topbar-brand { font-size: 9px; letter-spacing: 0.03em; }
       .topbar-countdown { font-size: 9px; letter-spacing: 0.02em; }
-      .saved-btn { font-size: 9px; padding: 5px 8px; }
+      .saved-btn { font-size: 9px; padding: 5px 8px; letter-spacing: 0.03em; }
     }
 
     /* ==========================================================================
@@ -364,7 +323,7 @@
     .main-content {
       opacity: 0;
       transform: translateY(14px);
-      transition: opacity 0.7s var(--ease-out) 0.15s, transform 0.75s var(--ease-out) 0.15s;
+      transition: opacity 0.65s var(--ease-out) 0.1s, transform 0.7s var(--ease-out) 0.1s;
     }
 
     .main-content.is-visible {
@@ -373,18 +332,18 @@
     }
 
     .top-section {
-      padding: 36px 0 40px;
+      padding: 32px 0 36px;
       border-bottom: 1px solid var(--hairline);
     }
 
     @media (min-width: 768px) {
       .top-section {
-        padding: 52px 0 56px;
+        padding: 48px 0 52px;
       }
     }
 
     /* ==========================================================================
-       3. FLIGHT TICKETS SECTION (KARTA POKŁADOWA)
+       3. FLIGHT BOARDING PASS SECTION
        ========================================================================== */
     .ticket {
       background-color: var(--paper);
@@ -460,7 +419,7 @@
 
     .iata {
       font-family: var(--font-sans);
-      font-size: clamp(1.75rem, 4.5vw, 2.25rem);
+      font-size: clamp(1.75rem, 4.5vw, 2.2rem);
       font-weight: 500;
       letter-spacing: -0.03em;
       line-height: 1;
@@ -517,10 +476,9 @@
       color: var(--paper-muted);
     }
 
-    /* Semicircular side notches & dashed perforation divider */
     .ticket-perf {
       position: relative;
-      height: 20px;
+      height: 18px;
       display: flex;
       align-items: center;
     }
@@ -530,16 +488,16 @@
       content: '';
       position: absolute;
       top: 50%;
-      width: 18px;
-      height: 18px;
+      width: 16px;
+      height: 16px;
       border-radius: 50%;
       background-color: var(--bg);
       transform: translateY(-50%);
       z-index: 2;
     }
 
-    .ticket-perf::before { left: -9px; }
-    .ticket-perf::after { right: -9px; }
+    .ticket-perf::before { left: -8px; }
+    .ticket-perf::after { right: -8px; }
 
     .ticket-perf-line {
       width: 100%;
@@ -566,19 +524,13 @@
       color: var(--paper-muted);
     }
 
-    .barcode-wrap {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
     /* ==========================================================================
-       4. ADDRESS BLOCK (DIRECTLY UNDER FLIGHT TICKETS)
+       4. ACCOMMODATION ADDRESS BLOCK (ADDRESS ONLY)
        ========================================================================== */
     .address-block {
       border: 1px solid var(--hairline);
       background-color: var(--surface);
-      padding: 18px 18px;
+      padding: 18px;
       display: flex;
       flex-direction: column;
       gap: 14px;
@@ -641,11 +593,10 @@
        5. 6-DAY ITINERARY
        ========================================================================== */
     .plan-section {
-      padding-top: 36px;
+      padding-top: 32px;
       padding-bottom: 64px;
     }
 
-    /* Horizontal day selector tabs */
     .tabs-bar {
       position: sticky;
       top: 52px;
@@ -655,7 +606,7 @@
       -webkit-backdrop-filter: blur(8px);
       border-top: 1px solid var(--hairline);
       border-bottom: 1px solid var(--hairline);
-      margin-bottom: 32px;
+      margin-bottom: 28px;
     }
 
     .tabs-scroll {
@@ -706,7 +657,7 @@
     }
 
     .day-view {
-      animation: fadeIn 0.28s var(--ease-out);
+      animation: fadeIn 0.26s var(--ease-out);
     }
 
     @keyframes fadeIn {
@@ -727,10 +678,10 @@
     }
 
     .day-title {
-      font-size: clamp(1.5rem, 4.5vw, 2.15rem);
+      font-size: clamp(1.45rem, 4.5vw, 2.1rem);
       font-weight: 400;
       letter-spacing: -0.02em;
-      line-height: 1.15;
+      line-height: 1.16;
       color: var(--ink);
       margin-bottom: 10px;
     }
@@ -741,12 +692,12 @@
       max-width: 640px;
     }
 
-    /* Anchor Card */
+    /* Anchor Card & Spoiler Box */
     .anchor-card {
       background-color: var(--surface);
       border: 1px solid var(--hairline-strong);
       padding: 20px;
-      margin-bottom: 30px;
+      margin-bottom: 28px;
     }
 
     @media (min-width: 768px) {
@@ -766,7 +717,7 @@
     }
 
     .anchor-title {
-      font-size: 1.25rem;
+      font-size: 1.2rem;
       font-weight: 400;
       color: var(--ink);
       margin-bottom: 8px;
@@ -780,15 +731,15 @@
     }
 
     .spoiler-revealed {
-      margin-top: 16px;
+      margin-top: 14px;
       padding: 16px 18px;
       background-color: var(--paper);
       color: var(--paper-ink);
-      animation: fadeIn 0.25s var(--ease-out);
+      animation: fadeIn 0.24s var(--ease-out);
     }
 
     .spoiler-revealed-title {
-      font-size: 1.2rem;
+      font-size: 1.15rem;
       font-weight: 500;
       margin-bottom: 6px;
     }
@@ -810,7 +761,7 @@
       border-color: var(--paper-ink);
     }
 
-    /* Nearby spots list */
+    /* Nearby spots accordion */
     .spots-head {
       display: flex;
       justify-content: space-between;
@@ -886,7 +837,7 @@
     .spot-panel {
       display: grid;
       grid-template-rows: 0fr;
-      transition: grid-template-rows 0.26s var(--ease-out);
+      transition: grid-template-rows 0.24s var(--ease-out);
     }
 
     .spot-item.is-open .spot-panel {
@@ -925,24 +876,6 @@
       padding: 28px 0 44px;
       font-size: 10px;
       color: var(--ink-muted);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-
-    .footer-replay {
-      font-size: 10px;
-      color: var(--ink-faint);
-      border-bottom: 1px solid var(--hairline);
-      padding-bottom: 2px;
-      transition: color 0.2s ease, border-color 0.2s ease;
-    }
-
-    .footer-replay:hover {
-      color: var(--ink);
-      border-color: var(--ink);
     }
 
     /* ==========================================================================
@@ -974,7 +907,7 @@
       background-color: var(--surface);
       border-left: 1px solid var(--hairline-strong);
       transform: translateX(100%);
-      transition: transform 0.35s var(--ease-out);
+      transition: transform 0.34s var(--ease-out);
       display: flex;
       flex-direction: column;
     }
@@ -1072,7 +1005,7 @@
 <body class="is-locked">
 
   <!-- ========================================================================
-       1. OPENING COVER (ARCHIVAL FOLDER)
+       1. COVER SCREEN
        ======================================================================== -->
   <section id="cover" class="cover" aria-label="Okładka dokumentu podróży">
     <span class="crop-mark crop-mark--tl" aria-hidden="true"></span>
@@ -1094,15 +1027,9 @@
     </div>
 
     <div class="cover-bottom">
-      <div id="tear-track" class="tear-track" role="button" tabindex="0" aria-label="Przeciągnij lub dotknij, aby otworzyć">
-        <div id="tear-fill" class="tear-fill" aria-hidden="true"></div>
-        <div id="tear-handle" class="tear-handle" aria-hidden="true">
-          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3">
-            <path d="M3 8h10M9 4l4 4-4 4" />
-          </svg>
-        </div>
-        <span class="tear-label mono">PRZECIĄGNIJ LUB DOTKNIJ, ABY OTWORZYĆ</span>
-      </div>
+      <button id="open-cover-btn" type="button" class="cover-open-btn">
+        OTWÓRZ →
+      </button>
     </div>
   </section>
 
@@ -1124,10 +1051,9 @@
        ======================================================================== -->
   <main id="main-content" class="main-content">
 
-    <!-- 3. FLIGHT TICKETS & 4. ADDRESS BLOCK -->
+    <!-- 3. FLIGHT BOARDING PASS & 4. ADDRESS BLOCK -->
     <section id="top" class="top-section">
       <div class="container">
-        <!-- Boarding Pass -->
         <article class="ticket" aria-label="Karta pokładowa">
           <div class="ticket-head mono">
             <span>KARTA POKŁADOWA · 2 OSOBY</span>
@@ -1143,7 +1069,7 @@
               <div class="leg-route">
                 <div>
                   <div class="iata">POZ</div>
-                  <div class="city">Poznań</div>
+                  <div class="city">Poznań-Ławica</div>
                   <div class="time">06:00</div>
                 </div>
                 <div class="leg-line-wrap">
@@ -1175,7 +1101,7 @@
                 </div>
                 <div class="leg-right">
                   <div class="iata">POZ</div>
-                  <div class="city">Poznań</div>
+                  <div class="city">Poznań-Ławica</div>
                   <div class="time">17:35</div>
                 </div>
               </div>
@@ -1188,45 +1114,43 @@
 
           <div class="ticket-foot">
             <span class="ticket-foot-meta mono">18–23.04.2027 · 5 NOCY</span>
-            <div class="barcode-wrap" aria-hidden="true">
-              <svg width="132" height="28" viewBox="0 0 132 28" fill="#141413">
-                <rect x="0" y="0" width="2" height="28" />
-                <rect x="4" y="0" width="1" height="28" />
-                <rect x="7" y="0" width="3" height="28" />
-                <rect x="12" y="0" width="1" height="28" />
-                <rect x="16" y="0" width="2" height="28" />
-                <rect x="20" y="0" width="4" height="28" />
-                <rect x="27" y="0" width="1" height="28" />
-                <rect x="30" y="0" width="2" height="28" />
-                <rect x="35" y="0" width="1" height="28" />
-                <rect x="39" y="0" width="3" height="28" />
-                <rect x="45" y="0" width="2" height="28" />
-                <rect x="50" y="0" width="1" height="28" />
-                <rect x="54" y="0" width="4" height="28" />
-                <rect x="61" y="0" width="1" height="28" />
-                <rect x="64" y="0" width="2" height="28" />
-                <rect x="69" y="0" width="3" height="28" />
-                <rect x="75" y="0" width="1" height="28" />
-                <rect x="79" y="0" width="2" height="28" />
-                <rect x="84" y="0" width="1" height="28" />
-                <rect x="88" y="0" width="4" height="28" />
-                <rect x="95" y="0" width="2" height="28" />
-                <rect x="100" y="0" width="1" height="28" />
-                <rect x="104" y="0" width="3" height="28" />
-                <rect x="110" y="0" width="1" height="28" />
-                <rect x="114" y="0" width="2" height="28" />
-                <rect x="119" y="0" width="4" height="28" />
-                <rect x="126" y="0" width="2" height="28" />
-                <rect x="130" y="0" width="2" height="28" />
-              </svg>
-            </div>
+            <svg width="132" height="26" viewBox="0 0 132 26" fill="#141413" aria-hidden="true">
+              <rect x="0" y="0" width="2" height="26" />
+              <rect x="4" y="0" width="1" height="26" />
+              <rect x="7" y="0" width="3" height="26" />
+              <rect x="12" y="0" width="1" height="26" />
+              <rect x="16" y="0" width="2" height="26" />
+              <rect x="20" y="0" width="4" height="26" />
+              <rect x="27" y="0" width="1" height="26" />
+              <rect x="30" y="0" width="2" height="26" />
+              <rect x="35" y="0" width="1" height="26" />
+              <rect x="39" y="0" width="3" height="26" />
+              <rect x="45" y="0" width="2" height="26" />
+              <rect x="50" y="0" width="1" height="26" />
+              <rect x="54" y="0" width="4" height="26" />
+              <rect x="61" y="0" width="1" height="26" />
+              <rect x="64" y="0" width="2" height="26" />
+              <rect x="69" y="0" width="3" height="26" />
+              <rect x="75" y="0" width="1" height="26" />
+              <rect x="79" y="0" width="2" height="26" />
+              <rect x="84" y="0" width="1" height="26" />
+              <rect x="88" y="0" width="4" height="26" />
+              <rect x="95" y="0" width="2" height="26" />
+              <rect x="100" y="0" width="1" height="26" />
+              <rect x="104" y="0" width="3" height="26" />
+              <rect x="110" y="0" width="1" height="26" />
+              <rect x="114" y="0" width="2" height="26" />
+              <rect x="119" y="0" width="4" height="26" />
+              <rect x="126" y="0" width="2" height="26" />
+              <rect x="130" y="0" width="2" height="26" />
+            </svg>
           </div>
         </article>
 
-        <!-- 4. Address Block (Directly under tickets, address only) -->
-        <div class="address-block" aria-label="Adres noclegu">
+        <!-- 4. ACCOMMODATION ADDRESS BLOCK (ADDRESS ONLY) -->
+        <div class="address-block" aria-label="Adres mieszkania">
           <div>
-            <div class="address-label mono">ADRES · DEAN VILLAGE</div>
+            <div class="address-label mono">MIESZKANIE · DEAN VILLAGE</div>
             <div class="address-value">10 Dean Path Buildings, Edinburgh, EH4 3AZ</div>
           </div>
           <div class="address-actions">
@@ -1256,12 +1180,11 @@
 
     <!-- 6. FOOTER -->
     <footer class="container footer mono">
-      <span>EDYNBURG · 18–23.04.2027 · 10 DEAN PATH BUILDINGS, EH4 3AZ</span>
-      <button id="replay-cover-btn" type="button" class="footer-replay mono">Okładka</button>
+      EDYNBURG · 18–23.04.2027 · 10 DEAN PATH BUILDINGS, EH4 3AZ
     </footer>
   </main>
 
-  <!-- SAVED PLACES DRAWER -->
+  <!-- SAVED PLACES SLIDE-OVER DRAWER -->
   <div id="drawer-backdrop" class="drawer-backdrop" aria-hidden="true"></div>
   <aside id="drawer" class="drawer" aria-label="Zapisane miejsca" aria-hidden="true">
     <div class="drawer-head">
@@ -1277,12 +1200,12 @@
 
   <script>
     /* ==========================================================================
-       DATA & DYNAMIC MAPS HELPER
+       DATA & MAPS HELPER
        ========================================================================== */
     const ADDRESS_TEXT = '10 Dean Path Buildings, Edinburgh, EH4 3AZ';
 
-    function buildMapsUrl(mapQuery) {
-      return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(mapQuery);
+    function buildMapsUrl(query) {
+      return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(query);
     }
 
     const DAYS = [
@@ -1291,21 +1214,21 @@
         tab: '01 Nd 18.04',
         kicker: 'DZIEŃ 01 · ND, 18.04',
         title: 'Dean Village, Stockbridge i New Town',
-        note: 'Lądowanie o 07:25. Spokojny pierwszy dzień w okolicy mieszkania, bez gonitwy.',
+        note: 'Lądowanie o 07:25, wejście do mieszkania od 15:00. Bagaże można zostawić przy Haymarket albo Waverley i spokojnie przejść się po okolicy.',
         anchor: {
           spoiler: false,
           title: 'The Dome (George Street)',
-          desc: 'Popołudniowa herbata albo wczesny obiad w dawnym banku pod dużą kopułą.',
-          mapQuery: 'The Dome George Street Edinburgh'
+          desc: 'Wczesny obiad albo popołudniowa herbata w dawnym budynku banku z wielką kopułą.',
+          query: 'The Dome George Street Edinburgh'
         },
         spots: [
-          { id: 'd1-1', name: 'Water of Leith Walkway & Stockbridge', desc: 'Spacer wzdłuż rzeki prosto z Dean Village do spokojnej dzielnicy z małymi sklepami.', mapQuery: 'Stockbridge Edinburgh' },
-          { id: 'd1-2', name: 'The Pantry', desc: 'Dobre miejsce na porządne śniadanie w Stockbridge.', mapQuery: 'The Pantry Stockbridge Edinburgh' },
-          { id: 'd1-3', name: 'Söderberg', desc: 'Kawa i skandynawskie wypieki po drodze.', mapQuery: 'Söderberg Stockbridge Edinburgh' },
-          { id: 'd1-4', name: 'Stockbridge Market', desc: 'Niedzielny targ z lokalnym jedzeniem i drobiazgami.', mapQuery: 'Stockbridge Market Edinburgh' },
-          { id: 'd1-5', name: 'Circus Lane', desc: 'Krótka, brukowana uliczka rzut beretem od głównej ulicy.', mapQuery: 'Circus Lane Edinburgh' },
-          { id: 'd1-6', name: 'Royal Botanic Garden', desc: 'Duży ogród na spokojny spacer.', mapQuery: 'Royal Botanic Garden Edinburgh' },
-          { id: 'd1-7', name: 'Modern One', desc: 'Galeria sztuki nowoczesnej i ogród rzeźb blisko mieszkania.', mapQuery: 'National Galleries Scotland Modern One Edinburgh' }
+          { id: 'd1-1', name: 'Water of Leith Walkway & Stockbridge', desc: 'Spacer wzdłuż rzeki prosto z Dean Village do dzielnicy z piekarniami i małymi sklepami.', query: 'Stockbridge Edinburgh' },
+          { id: 'd1-2', name: 'The Pantry', desc: 'Dobre miejsce na porządne śniadanie w Stockbridge.', query: 'The Pantry Stockbridge Edinburgh' },
+          { id: 'd1-3', name: 'Söderberg', desc: 'Kawa i skandynawskie wypieki po drodze.', query: 'Söderberg Stockbridge Edinburgh' },
+          { id: 'd1-4', name: 'Stockbridge Market', desc: 'Niedzielny targ z lokalnym jedzeniem i drobiazgami.', query: 'Stockbridge Market Edinburgh' },
+          { id: 'd1-5', name: 'Circus Lane', desc: 'Krótka, brukowana uliczka tuż obok głównej ulicy.', query: 'Circus Lane Edinburgh' },
+          { id: 'd1-6', name: 'Royal Botanic Garden', desc: 'Duży ogród na spokojny spacer (tereny zewnętrzne bezpłatne).', query: 'Royal Botanic Garden Edinburgh' },
+          { id: 'd1-7', name: 'Modern One', desc: 'Galeria sztuki nowoczesnej i ogród rzeźb blisko mieszkania.', query: 'National Galleries Scotland Modern One Edinburgh' }
         ]
       },
       {
@@ -1313,26 +1236,26 @@
         tab: '02 Pn 19.04',
         kicker: 'DZIEŃ 02 · PN, 19.04',
         title: 'Old Town',
-        note: 'Stare Miasto — wszystko jest blisko siebie, do przejścia pieszo.',
+        note: 'Stare Miasto — wszystko jest blisko siebie, bez dojazdów.',
         anchor: {
           spoiler: false,
           title: 'Edinburgh Castle',
-          desc: 'Główny punkt dnia, warto zostawić sobie 2–3 godziny.',
-          mapQuery: 'Edinburgh Castle Edinburgh'
+          desc: 'Wejście przed południem, warto zostawić sobie 2–3 godziny.',
+          query: 'Edinburgh Castle Edinburgh'
         },
         spots: [
-          { id: 'd2-1', name: 'The Milkman', desc: 'Malutka kawiarnia na Cockburn Street na poranną kawę.', mapQuery: 'The Milkman Cockburn Street Edinburgh' },
-          { id: 'd2-2', name: "The Writers' Museum", desc: "Nieduże, darmowe muzeum szkockich pisarzy w zaułku Lady Stair's Close.", mapQuery: 'The Writers Museum Edinburgh' },
-          { id: 'd2-3', name: 'Victoria Street', desc: 'Zakręcona ulica schodząca w stronę Grassmarket.', mapQuery: 'Victoria Street Edinburgh' },
-          { id: 'd2-4', name: 'Oink', desc: 'Szybka bułka z pieczoną wieprzowiną na Victoria Street.', mapQuery: 'Oink Victoria Street Edinburgh' },
-          { id: 'd2-5', name: 'Makars Gourmet Mash Bar', desc: 'Konkretny szkocki obiad, jeśli chce się usiąść na dłużej.', mapQuery: 'Makars Gourmet Mash Bar Edinburgh' },
-          { id: 'd2-6', name: 'Armchair Books', desc: 'Antykwariat przy West Port zapchany książkami po sam sufit.', mapQuery: 'Armchair Books West Port Edinburgh' },
-          { id: 'd2-7', name: "Mary's Milk Bar", desc: 'Rzemieślnicze lody albo gorąca czekolada na Grassmarket.', mapQuery: 'Marys Milk Bar Grassmarket Edinburgh' },
-          { id: 'd2-8', name: 'The Vennel Viewpoint', desc: 'Kamienne schody z dobrym widokiem na zamek.', mapQuery: 'The Vennel Viewpoint Edinburgh' },
-          { id: 'd2-9', name: 'Greyfriars Kirkyard', desc: 'Stary, spokojny cmentarz w centrum.', mapQuery: 'Greyfriars Kirkyard Edinburgh' },
-          { id: 'd2-10', name: "The Devil's Advocate / The Bow Bar", desc: 'Wieczorna whisky albo drink (pierwszy w zaułku, drugi to klasyczny pub).', mapQuery: 'The Devils Advocate Edinburgh' },
-          { id: 'd2-11', name: "The Real Mary King's Close", desc: 'Podziemne uliczki pod Royal Mile (dobra opcja na deszcz).', mapQuery: 'The Real Mary Kings Close Edinburgh' },
-          { id: 'd2-12', name: 'National Museum of Scotland', desc: 'Duże, darmowe muzeum w centrum (świetne na deszcz).', mapQuery: 'National Museum of Scotland Edinburgh' }
+          { id: 'd2-1', name: 'The Milkman', desc: 'Malutka kawiarnia na Cockburn Street na poranną kawę.', query: 'The Milkman Cockburn Street Edinburgh' },
+          { id: 'd2-2', name: "The Writers' Museum", desc: "Nieduże, darmowe muzeum szkockich pisarzy w zaułku Lady Stair's Close.", query: "The Writers' Museum Edinburgh" },
+          { id: 'd2-3', name: 'Victoria Street', desc: 'Zakręcona ulica schodząca w stronę Grassmarket.', query: 'Victoria Street Edinburgh' },
+          { id: 'd2-4', name: 'Oink', desc: 'Szybka bułka z pieczoną wieprzowiną na Victoria Street.', query: 'Oink Victoria Street Edinburgh' },
+          { id: 'd2-5', name: 'Makars Gourmet Mash Bar', desc: 'Konkretny szkocki obiad, jeśli chce się usiąść na dłużej.', query: 'Makars Gourmet Mash Bar Edinburgh' },
+          { id: 'd2-6', name: 'Armchair Books', desc: 'Antykwariat przy West Port zapchany książkami po sam sufit.', query: 'Armchair Books West Port Edinburgh' },
+          { id: 'd2-7', name: "Mary's Milk Bar", desc: 'Rzemieślnicze lody albo gorąca czekolada na Grassmarket.', query: "Mary's Milk Bar Grassmarket Edinburgh" },
+          { id: 'd2-8', name: 'The Vennel Viewpoint', desc: 'Kamienne schody z dobrym widokiem na zamek.', query: 'The Vennel Viewpoint Edinburgh' },
+          { id: 'd2-9', name: 'Greyfriars Kirkyard', desc: 'Stary, spokojny cmentarz w samym centrum.', query: 'Greyfriars Kirkyard Edinburgh' },
+          { id: 'd2-10', name: "The Devil's Advocate / The Bow Bar", desc: 'Wieczorna whisky albo drink (pierwszy schowany w zaułku, drugi to klasyczny pub).', query: "The Devil's Advocate Edinburgh" },
+          { id: 'd2-11', name: "The Real Mary King's Close", desc: 'Podziemne uliczki pod Royal Mile, dobra opcja na deszcz (wymaga rezerwacji).', query: "The Real Mary King's Close Edinburgh" },
+          { id: 'd2-12', name: 'National Museum of Scotland', desc: 'Duże, darmowe muzeum z wiktoriańską halą i tarasem, świetne w deszczu.', query: 'National Museum of Scotland Edinburgh' }
         ]
       },
       {
@@ -1340,21 +1263,21 @@
         tab: '03 Wt 20.04',
         kicker: 'DZIEŃ 03 · WT, 20.04',
         title: 'Leith',
-        note: 'Portowa część miasta nad wodą, mniej turystyczna niż centrum. Najprościej dojechać tramwajem.',
+        note: 'Portowa część miasta nad wodą, mniej turystyczna niż centrum. Najprościej dojechać tramwajem z West Endu.',
         anchor: {
           spoiler: true,
-          hiddenHeader: 'WIECZÓR · LEITH',
-          hiddenHint: 'Kolacja nad wodą — kliknij, żeby odsłonić.',
+          hiddenTitle: 'WIECZÓR UTAJNIONY · LEITH',
+          hiddenHint: 'Kolacja nad wodą w dawnym magazynie.',
           title: 'The Kitchin',
-          desc: 'Kolacja degustacyjna w dawnym magazynie przy The Shore.',
-          mapQuery: 'The Kitchin The Shore Leith Edinburgh'
+          desc: 'Kolacja degustacyjna (gwiazdka Michelin) w odnowionym magazynie whisky przy The Shore.',
+          query: 'The Kitchin The Shore Leith Edinburgh'
         },
         spots: [
-          { id: 'd3-1', name: 'Topping & Company Booksellers', desc: 'Duża niezależna księgarnia z drabinami, fajny przystanek po drodze do Leith.', mapQuery: 'Topping & Company Booksellers Edinburgh' },
-          { id: 'd3-2', name: 'The Shore', desc: 'Spacer wzdłuż kanału i starego portu.', mapQuery: 'The Shore Leith Edinburgh' },
-          { id: 'd3-3', name: "Mimi's Bakehouse", desc: 'Kawa i wypieki przy The Shore.', mapQuery: 'Mimis Bakehouse The Shore Leith Edinburgh' },
-          { id: 'd3-4', name: 'The Roseleaf', desc: 'Przytulny bar na lekki lunch albo drinka.', mapQuery: 'The Roseleaf Leith Edinburgh' },
-          { id: 'd3-5', name: 'Royal Yacht Britannia', desc: 'Dawny królewski jacht przy Ocean Terminal (opcja na 2–3 godziny pod dachem).', mapQuery: 'Royal Yacht Britannia Edinburgh' }
+          { id: 'd3-1', name: 'Topping & Company Booksellers', desc: 'Niezależna księgarnia z drabinami, fajny przystanek po drodze do Leith.', query: 'Topping & Company Booksellers Edinburgh' },
+          { id: 'd3-2', name: 'The Shore', desc: 'Spokojny spacer wzdłuż kanału i portu.', query: 'The Shore Leith Edinburgh' },
+          { id: 'd3-3', name: "Mimi's Bakehouse", desc: 'Kawa i wypieki w rodzinnej kawiarni przy The Shore.', query: "Mimi's Bakehouse The Shore Leith Edinburgh" },
+          { id: 'd3-4', name: 'The Roseleaf', desc: 'Przytulny bar na lekki lunch albo drinka.', query: 'The Roseleaf Leith Edinburgh' },
+          { id: 'd3-5', name: 'Royal Yacht Britannia', desc: 'Dawny królewski jacht przy Ocean Terminal (opcja pod dach na 2–3 godziny).', query: 'Royal Yacht Britannia Edinburgh' }
         ]
       },
       {
@@ -1362,18 +1285,18 @@
         tab: '04 Śr 21.04',
         kicker: 'DZIEŃ 04 · ŚR, 21.04',
         title: 'Rosslyn i okolice',
-        note: 'Krótki wyjazd autobusem na południe od miasta, a po powrocie wolne popołudnie.',
+        note: 'Krótki wyjazd autobusem na południe od miasta (ok. 40–50 min), a po powrocie luźne popołudnie.',
         anchor: {
           spoiler: false,
           title: 'Rosslyn Chapel & Roslin Glen',
-          desc: 'XV-wieczna kaplica i spacer w wąwozie tuż poniżej.',
-          mapQuery: 'Rosslyn Chapel Roslin Scotland'
+          desc: 'XV-wieczna kaplica słynąca z rzeźbień i spacer w wąwozie tuż poniżej.',
+          query: 'Rosslyn Chapel Roslin Scotland'
         },
         spots: [
-          { id: 'd4-1', name: 'Johnnie Walker Princes Street', desc: 'Degustacja whisky w centrum (dobry Plan B, gdyby nie chciało się jechać za miasto).', mapQuery: 'Johnnie Walker Princes Street Edinburgh' },
-          { id: 'd4-2', name: 'The Meadows & Bruntsfield', desc: 'Park i lokalne kawiarnie w sąsiedniej dzielnicy.', mapQuery: 'The Meadows Edinburgh' },
-          { id: 'd4-3', name: 'The Sheep Heid Inn', desc: 'Jeden z najstarszych pubów w Szkocji w Duddingston.', mapQuery: 'The Sheep Heid Inn Duddingston Edinburgh' },
-          { id: 'd4-4', name: 'TIMBERYARD', desc: 'Nowoczesna kuchnia szkocka w centrum (opcja na kolację).', mapQuery: 'TIMBERYARD Lady Lawson Street Edinburgh' }
+          { id: 'd4-1', name: 'Johnnie Walker Princes Street', desc: 'Degustacja whisky w centrum, dobry Plan B gdyby nie chciało się jechać za miasto.', query: 'Johnnie Walker Princes Street Edinburgh' },
+          { id: 'd4-2', name: 'The Meadows & Bruntsfield', desc: 'Park i kawiarnie w sąsiedniej dzielnicy.', query: 'The Meadows Edinburgh' },
+          { id: 'd4-3', name: 'The Sheep Heid Inn', desc: 'Jeden z najstarszych pubów w Szkocji w Duddingston, na spokojny obiad.', query: 'The Sheep Heid Inn Duddingston Edinburgh' },
+          { id: 'd4-4', name: 'TIMBERYARD', desc: 'Nowoczesna kuchnia szkocka w centrum, dobra opcja na kolację.', query: 'TIMBERYARD Lady Lawson Street Edinburgh' }
         ]
       },
       {
@@ -1381,24 +1304,24 @@
         tab: '05 Czw 22.04',
         kicker: 'DZIEŃ 05 · CZW, 22.04',
         title: 'Centrum, galerie i ostatni wieczór',
-        note: 'Ostatni pełny dzień — wybór pod pogodę i energię.',
+        note: 'Ostatni pełny dzień — bez gonitwy, wybór pod pogodę i energię.',
         anchor: {
           spoiler: true,
-          hiddenHeader: 'WIECZÓR · PRZY ZAMKU',
-          hiddenHint: 'Kolacja na koniec wyjazdu — kliknij, żeby odsłonić.',
+          hiddenTitle: 'WIECZÓR UTAJNIONY · PRZY ZAMKU',
+          hiddenHint: 'Kolacja przy świecach na koniec wyjazdu.',
           title: 'Witchery by the Castle',
-          desc: 'Kolacja przy świecach tuż przy bramie zamku (w odwodzie: TIMBERYARD).',
-          mapQuery: 'Witchery by the Castle Edinburgh'
+          desc: 'Kolacja w XVI-wiecznych gotyckich wnętrzach tuż przy bramie zamku (w odwodzie: TIMBERYARD).',
+          query: 'Witchery by the Castle Edinburgh'
         },
         spots: [
-          { id: 'd5-1', name: 'West End', desc: 'Poranna kawa blisko mieszkania.', mapQuery: 'West End Edinburgh' },
-          { id: 'd5-2', name: 'Scottish National Gallery', desc: 'Główna galeria sztuki przy Princes Street Gardens (wstęp wolny).', mapQuery: 'Scottish National Gallery Edinburgh' },
-          { id: 'd5-3', name: 'Scottish National Portrait Gallery', desc: 'Darmowa galeria na Queen Street ze świetnym holem.', mapQuery: 'Scottish National Portrait Gallery Edinburgh' },
-          { id: 'd5-4', name: 'Princes Street Gardens & Scott Monument', desc: 'Spacer w dole pod zamkiem.', mapQuery: 'Princes Street Gardens Edinburgh' },
-          { id: 'd5-5', name: "Dunbar's Close Garden", desc: 'Cichy, ukryty ogród w zaułku przy Royal Mile.', mapQuery: 'Dunbars Close Garden Edinburgh' },
-          { id: 'd5-6', name: 'Calton Hill', desc: 'Krótkie podejście na punkt widokowy z panoramą miasta.', mapQuery: 'Calton Hill Edinburgh' },
-          { id: 'd5-7', name: 'Holyrood Park & Salisbury Crags', desc: 'Spacer po wzgórzach z widokiem na miasto, jeśli dopisze pogoda.', mapQuery: 'Salisbury Crags Edinburgh' },
-          { id: 'd5-8', name: 'Panda & Sons', desc: 'Bar koktajlowy schowany za drzwiami dawnego zakładu fryzjerskiego.', mapQuery: 'Panda & Sons Queen Street Edinburgh' }
+          { id: 'd5-1', name: 'West End', desc: 'Poranna kawa blisko mieszkania przed ruszeniem do centrum.', query: 'West End Edinburgh' },
+          { id: 'd5-2', name: 'Scottish National Gallery', desc: 'Główna galeria sztuki przy Princes Street Gardens (wstęp bezpłatny).', query: 'Scottish National Gallery Edinburgh' },
+          { id: 'd5-3', name: 'Scottish National Portrait Gallery', desc: 'Darmowa galeria na Queen Street z neogotyckim holem.', query: 'Scottish National Portrait Gallery Edinburgh' },
+          { id: 'd5-4', name: 'Princes Street Gardens & Scott Monument', desc: 'Spacer w dole pod zamkiem.', query: 'Princes Street Gardens Edinburgh' },
+          { id: 'd5-5', name: "Dunbar's Close Garden", desc: 'Cichy, ukryty ogród w zaułku przy Royal Mile.', query: "Dunbar's Close Garden Edinburgh" },
+          { id: 'd5-6', name: 'Calton Hill', desc: 'Krótkie podejście na punkt widokowy z panoramą miasta i zatoki.', query: 'Calton Hill Edinburgh' },
+          { id: 'd5-7', name: 'Holyrood Park & Salisbury Crags', desc: 'Spacer po wzgórzach z widokiem na miasto, jeśli dopisze pogoda.', query: 'Salisbury Crags Edinburgh' },
+          { id: 'd5-8', name: 'Panda & Sons', desc: 'Bar koktajlowy schowany za drzwiami starego zakładu fryzjerskiego na ostatniego drinka.', query: 'Panda & Sons Queen Street Edinburgh' }
         ]
       },
       {
@@ -1409,8 +1332,8 @@
         note: 'Lot FR6618 o 14:15. Na lotnisko najlepiej ruszyć ok. 11:00–11:15 (Airlink 100 z Shandwick Place albo tramwaj).',
         anchor: null,
         spots: [
-          { id: 'd6-1', name: 'Dean Village rano', desc: 'Spokojny spacer koło mieszkania przed pakowaniem.', mapQuery: 'Dean Village Edinburgh' },
-          { id: 'd6-2', name: 'Shandwick Place', desc: 'Ostatnia kawa przy przystanku na lotnisko.', mapQuery: 'Shandwick Place Edinburgh' }
+          { id: 'd6-1', name: 'Dean Village rano', desc: 'Spokojny spacer koło mieszkania zanim zejdą się turyści.', query: 'Dean Village Edinburgh' },
+          { id: 'd6-2', name: 'Shandwick Place', desc: 'Ostatnia kawa i coś na szybko przy przystanku na lotnisko.', query: 'Shandwick Place Edinburgh' }
         ]
       }
     ];
@@ -1418,7 +1341,7 @@
     /* ==========================================================================
        STATE & PERSISTENCE
        ========================================================================== */
-    const STORAGE_KEY = 'edi_2027_saved_v4';
+    const STORAGE_KEY = 'edi_2027_saved_v5';
     let activeDayId = '01';
     const revealedSpoilers = new Set();
     const expandedSpots = new Set();
@@ -1441,107 +1364,20 @@
     const savedSpots = loadSaved();
 
     /* ==========================================================================
-       1. OPENING COVER INTERACTION (DRAG OR TAP/CLICK)
+       1. COVER SCREEN BUTTON
        ========================================================================== */
     const coverEl = document.getElementById('cover');
     const mainContentEl = document.getElementById('main-content');
-    const tearTrack = document.getElementById('tear-track');
-    const tearHandle = document.getElementById('tear-handle');
-    const tearFill = document.getElementById('tear-fill');
-    const replayCoverBtn = document.getElementById('replay-cover-btn');
+    const openCoverBtn = document.getElementById('open-cover-btn');
 
-    let isCoverOpen = false;
-    let isDragging = false;
-    let startX = 0;
-    let maxDrag = 0;
-    let didDrag = false;
-
-    function openCover() {
-      if (isCoverOpen) return;
-      isCoverOpen = true;
-
-      tearTrack.classList.add('is-cutting');
-      const trackW = tearTrack.getBoundingClientRect().width;
-      const handleW = tearHandle.getBoundingClientRect().width;
-      const targetX = Math.max(0, trackW - handleW);
-
-      tearHandle.style.transition = 'transform 0.35s cubic-bezier(0.77, 0, 0.175, 1)';
-      tearHandle.style.transform = `translateX(${targetX}px)`;
-
-      setTimeout(() => {
-        coverEl.classList.add('is-opened');
-        mainContentEl.classList.add('is-visible');
-        document.body.classList.remove('is-locked');
-      }, 320);
-
+    openCoverBtn.addEventListener('click', () => {
+      coverEl.classList.add('is-opened');
+      mainContentEl.classList.add('is-visible');
+      document.body.classList.remove('is-locked');
       setTimeout(() => {
         coverEl.classList.add('is-done');
-      }, 1250);
-    }
-
-    function replayCover() {
-      isCoverOpen = false;
-      window.scrollTo({ top: 0, behavior: 'instant' });
-      document.body.classList.add('is-locked');
-      coverEl.classList.remove('is-done', 'is-opened');
-      mainContentEl.classList.remove('is-visible');
-      tearTrack.classList.remove('is-cutting');
-      tearHandle.style.transition = 'none';
-      tearHandle.style.transform = 'translateX(0px)';
-      tearFill.style.width = '0%';
-    }
-
-    tearTrack.addEventListener('pointerdown', (e) => {
-      if (isCoverOpen) return;
-      isDragging = true;
-      didDrag = false;
-      startX = e.clientX;
-      const trackRect = tearTrack.getBoundingClientRect();
-      const handleRect = tearHandle.getBoundingClientRect();
-      maxDrag = Math.max(1, trackRect.width - handleRect.width);
-      tearHandle.style.transition = 'none';
-      tearTrack.setPointerCapture(e.pointerId);
+      }, 900);
     });
-
-    tearTrack.addEventListener('pointermove', (e) => {
-      if (!isDragging || isCoverOpen) return;
-      const dx = e.clientX - startX;
-      if (Math.abs(dx) > 6) didDrag = true;
-      const clamped = Math.min(Math.max(0, dx), maxDrag);
-      const pct = (clamped / maxDrag) * 100;
-      tearHandle.style.transform = `translateX(${clamped}px)`;
-      tearFill.style.width = `${pct}%`;
-
-      if (pct >= 62) {
-        isDragging = false;
-        openCover();
-      }
-    });
-
-    function finishDrag(e) {
-      if (!isDragging || isCoverOpen) return;
-      isDragging = false;
-      try { tearTrack.releasePointerCapture(e.pointerId); } catch (err) {}
-
-      if (!didDrag) {
-        openCover();
-      } else {
-        tearHandle.style.transition = 'transform 0.28s cubic-bezier(0.22, 1, 0.36, 1)';
-        tearHandle.style.transform = 'translateX(0px)';
-        tearFill.style.width = '0%';
-      }
-    }
-
-    tearTrack.addEventListener('pointerup', finishDrag);
-    tearTrack.addEventListener('pointercancel', finishDrag);
-    tearTrack.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault();
-        openCover();
-      }
-    });
-
-    replayCoverBtn.addEventListener('click', replayCover);
 
     /* ==========================================================================
        2. LIVE COUNTDOWN (2027-04-18T06:00:00+02:00)
@@ -1564,7 +1400,7 @@
     }
 
     /* ==========================================================================
-       4. ADDRESS ACTIONS (MAPS + COPY)
+       4. ADDRESS BLOCK ACTIONS
        ========================================================================== */
     function initAddressBlock() {
       const mapsLink = document.getElementById('address-maps-link');
@@ -1596,7 +1432,7 @@
     }
 
     /* ==========================================================================
-       5. DAY TABS, ANCHOR CARD & EXPANDABLE SPOTS
+       5. DAY TABS, ANCHOR CARD & ACCORDION SPOTS
        ========================================================================== */
     const tabsEl = document.getElementById('day-tabs');
     const dayViewEl = document.getElementById('day-view');
@@ -1634,7 +1470,7 @@
           const isRevealed = revealedSpoilers.has(day.id);
           anchorHTML = `
             <div class="anchor-card anchor-card--spoiler">
-              <div class="anchor-kicker mono">${day.anchor.hiddenHeader}</div>
+              <div class="anchor-kicker mono">${day.anchor.hiddenTitle}</div>
               ${
                 !isRevealed
                   ? `<p class="anchor-desc">${day.anchor.hiddenHint}</p>`
@@ -1642,7 +1478,7 @@
                     <div class="spoiler-revealed">
                       <div class="spoiler-revealed-title">${day.anchor.title}</div>
                       <p class="spoiler-revealed-desc">${day.anchor.desc}</p>
-                      <a href="${buildMapsUrl(day.anchor.mapQuery)}" target="_blank" rel="noopener noreferrer" class="action-btn action-btn--paper">
+                      <a href="${buildMapsUrl(day.anchor.query)}" target="_blank" rel="noopener noreferrer" class="action-btn action-btn--paper">
                         Google Maps ↗
                       </a>
                     </div>
@@ -1650,7 +1486,7 @@
               }
               <div style="margin-top: 14px;">
                 <button type="button" class="action-btn" data-toggle-spoiler="${day.id}">
-                  ${isRevealed ? 'Ukryj' : 'Odkryj'}
+                  ${isRevealed ? 'Ukryj' : 'Odkryj spoiler'}
                 </button>
               </div>
             </div>
@@ -1661,7 +1497,7 @@
               <div class="anchor-kicker mono">GŁÓWNY PUNKT DNIA</div>
               <h3 class="anchor-title">${day.anchor.title}</h3>
               <p class="anchor-desc">${day.anchor.desc}</p>
-              <a href="${buildMapsUrl(day.anchor.mapQuery)}" target="_blank" rel="noopener noreferrer" class="action-btn">
+              <a href="${buildMapsUrl(day.anchor.query)}" target="_blank" rel="noopener noreferrer" class="action-btn">
                 Google Maps ↗
               </a>
             </div>
@@ -1694,7 +1530,7 @@
                   <div class="spot-panel-body">
                     <p class="spot-desc">${spot.desc}</p>
                     <div class="spot-actions">
-                      <a href="${buildMapsUrl(spot.mapQuery)}" target="_blank" rel="noopener noreferrer" class="action-btn">
+                      <a href="${buildMapsUrl(spot.query)}" target="_blank" rel="noopener noreferrer" class="action-btn">
                         Google Maps ↗
                       </a>
                       <button
@@ -1723,7 +1559,7 @@
         ${anchorHTML}
 
         <div class="spots-head mono">
-          <span>W OKOLICY (LUŹNE PROPOZYCJE)</span>
+          <span>W OKOLICY</span>
           <span>${day.spots.length}</span>
         </div>
         <div class="spots-list">
@@ -1838,7 +1674,7 @@
             <div>
               <div class="drawer-item-day mono">${item.dayTab}</div>
               <div class="drawer-item-name">${item.name}</div>
-              <a href="${buildMapsUrl(item.mapQuery)}" target="_blank" rel="noopener noreferrer" class="drawer-item-link mono">
+              <a href="${buildMapsUrl(item.query)}" target="_blank" rel="noopener noreferrer" class="drawer-item-link mono">
                 Google Maps ↗
               </a>
             </div>
