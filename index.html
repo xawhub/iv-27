@@ -1,0 +1,1882 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>I dwell in Possibility – Edynburg 2027</title>
+
+  <!-- Google Fonts: Cormorant Garamond (tylko cytat), Inter (UI), IBM Plex Mono (dane techniczne) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ==========================================================================
+       DESIGN TOKENS & RESET
+       ========================================================================== */
+    :root {
+      --bg: #111110;
+      --surface: #171715;
+      --surface-hover: #1E1E1B;
+      --hairline: rgba(234, 228, 215, 0.16);
+      --hairline-strong: rgba(234, 228, 215, 0.34);
+
+      --ink: #EAE4D7;
+      --ink-muted: rgba(234, 228, 215, 0.6);
+      --ink-faint: rgba(234, 228, 215, 0.38);
+      --accent: #C49A45;
+      --accent-soft: rgba(196, 154, 69, 0.14);
+
+      --paper: #EAE4D7;
+      --paper-ink: #141413;
+      --paper-muted: rgba(20, 20, 19, 0.62);
+      --paper-hairline: rgba(20, 20, 19, 0.18);
+
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+
+      --ease-heavy: cubic-bezier(0.77, 0, 0.175, 1);
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+      --max-w: 920px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg);
+      color: var(--ink);
+      font-size: 16px;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      font-weight: 300;
+      line-height: 1.55;
+      background-color: var(--bg);
+      color: var(--ink);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body.is-locked {
+      overflow: hidden;
+      height: 100dvh;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    button:focus-visible,
+    a:focus-visible,
+    [tabindex="0"]:focus-visible {
+      outline: 1px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    @media (min-width: 768px) {
+      .container {
+        padding: 0 40px;
+      }
+    }
+
+    /* ==========================================================================
+       1. OPENING COVER (ARCHIVAL FOLDER)
+       ========================================================================== */
+    .cover {
+      position: fixed;
+      inset: 0;
+      z-index: 500;
+      height: 100dvh;
+      width: 100%;
+      background-color: var(--bg);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 20px;
+      transition: transform 0.95s var(--ease-heavy), opacity 0.65s var(--ease-out);
+      will-change: transform, opacity;
+    }
+
+    @media (min-width: 768px) {
+      .cover {
+        padding: 36px 48px;
+      }
+    }
+
+    .cover.is-opened {
+      transform: translateY(-100%);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .cover.is-done {
+      visibility: hidden;
+    }
+
+    /* Subtle technical corner crop marks */
+    .crop-mark {
+      position: absolute;
+      width: 12px;
+      height: 12px;
+      pointer-events: none;
+    }
+
+    .crop-mark--tl {
+      top: 12px;
+      left: 12px;
+      border-top: 1px solid var(--hairline-strong);
+      border-left: 1px solid var(--hairline-strong);
+    }
+
+    .crop-mark--tr {
+      top: 12px;
+      right: 12px;
+      border-top: 1px solid var(--hairline-strong);
+      border-right: 1px solid var(--hairline-strong);
+    }
+
+    .crop-mark--bl {
+      bottom: 12px;
+      left: 12px;
+      border-bottom: 1px solid var(--hairline-strong);
+      border-left: 1px solid var(--hairline-strong);
+    }
+
+    .crop-mark--br {
+      bottom: 12px;
+      right: 12px;
+      border-bottom: 1px solid var(--hairline-strong);
+      border-right: 1px solid var(--hairline-strong);
+    }
+
+    @media (min-width: 768px) {
+      .crop-mark--tl { top: 20px; left: 20px; }
+      .crop-mark--tr { top: 20px; right: 20px; }
+      .crop-mark--bl { bottom: 20px; left: 20px; }
+      .crop-mark--br { bottom: 20px; right: 20px; }
+    }
+
+    .cover-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 10px;
+      color: var(--ink-muted);
+      padding: 6px 4px;
+    }
+
+    .cover-center {
+      width: 100%;
+      max-width: 680px;
+      margin: 0 auto;
+      text-align: left;
+    }
+
+    .cover-quote {
+      font-family: var(--font-serif);
+      font-weight: 300;
+      font-size: clamp(2.6rem, 9vw, 5.5rem);
+      line-height: 0.98;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      margin-bottom: 24px;
+    }
+
+    .cover-divider {
+      border-top: 1px solid var(--hairline);
+      padding-top: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 10px;
+      color: var(--ink-muted);
+    }
+
+    /* Tactile archival cream paper band with perforation dots */
+    .cover-bottom {
+      width: 100%;
+      max-width: 680px;
+      margin: 0 auto;
+      padding-bottom: 8px;
+    }
+
+    .tear-track {
+      position: relative;
+      width: 100%;
+      height: 52px;
+      background-color: var(--paper);
+      color: var(--paper-ink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: grab;
+      user-select: none;
+      touch-action: pan-y;
+      overflow: hidden;
+      border-top: 2px dotted var(--bg);
+      border-bottom: 2px dotted var(--bg);
+    }
+
+    .tear-track:active {
+      cursor: grabbing;
+    }
+
+    .tear-fill {
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 0%;
+      background-color: var(--accent);
+      opacity: 0.28;
+      pointer-events: none;
+      transition: width 0.05s linear;
+    }
+
+    .tear-track.is-cutting .tear-fill {
+      width: 100% !important;
+      transition: width 0.35s var(--ease-heavy);
+    }
+
+    .tear-handle {
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 44px;
+      background-color: var(--paper-ink);
+      color: var(--paper);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 2;
+      will-change: transform;
+    }
+
+    .tear-label {
+      position: relative;
+      z-index: 1;
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.09em;
+      padding-left: 44px;
+      padding-right: 12px;
+      text-align: center;
+      color: var(--paper-ink);
+    }
+
+    /* ==========================================================================
+       2. STICKY TOP BAR
+       ========================================================================== */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 120;
+      background-color: rgba(17, 17, 16, 0.94);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .topbar-inner {
+      min-height: 52px;
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+      gap: 10px;
+      padding-top: 8px;
+      padding-bottom: 8px;
+    }
+
+    .topbar-brand {
+      font-size: 10px;
+      color: var(--ink);
+      font-weight: 500;
+      white-space: nowrap;
+    }
+
+    .topbar-countdown {
+      text-align: center;
+      font-size: 10px;
+      color: var(--ink-muted);
+      white-space: nowrap;
+    }
+
+    .saved-btn {
+      font-size: 10px;
+      color: var(--ink);
+      padding: 6px 10px;
+      border: 1px solid var(--hairline-strong);
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .saved-btn:hover {
+      border-color: var(--accent);
+      background-color: var(--surface);
+    }
+
+    .saved-btn .accent {
+      color: var(--accent);
+    }
+
+    @media (max-width: 460px) {
+      .topbar-brand { font-size: 9px; }
+      .topbar-countdown { font-size: 9px; letter-spacing: 0.02em; }
+      .saved-btn { font-size: 9px; padding: 5px 8px; }
+    }
+
+    /* ==========================================================================
+       MAIN CONTENT
+       ========================================================================== */
+    .main-content {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.7s var(--ease-out) 0.15s, transform 0.75s var(--ease-out) 0.15s;
+    }
+
+    .main-content.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .top-section {
+      padding: 36px 0 40px;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    @media (min-width: 768px) {
+      .top-section {
+        padding: 52px 0 56px;
+      }
+    }
+
+    /* ==========================================================================
+       3. FLIGHT TICKETS SECTION (KARTA POKŁADOWA)
+       ========================================================================== */
+    .ticket {
+      background-color: var(--paper);
+      color: var(--paper-ink);
+      position: relative;
+      margin-bottom: 16px;
+    }
+
+    .ticket-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 18px;
+      border-bottom: 1px solid var(--paper-hairline);
+      font-size: 10px;
+      color: var(--paper-muted);
+    }
+
+    @media (min-width: 768px) {
+      .ticket-head {
+        padding: 14px 28px;
+      }
+    }
+
+    .ticket-legs {
+      padding: 22px 18px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+
+    @media (min-width: 720px) {
+      .ticket-legs {
+        padding: 28px 28px;
+        grid-template-columns: 1fr 1fr;
+        gap: 32px;
+      }
+    }
+
+    .leg {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    @media (max-width: 719px) {
+      .leg:first-child {
+        padding-bottom: 22px;
+        border-bottom: 1px solid var(--paper-hairline);
+      }
+    }
+
+    @media (min-width: 720px) {
+      .leg:first-child {
+        padding-right: 32px;
+        border-right: 1px solid var(--paper-hairline);
+      }
+    }
+
+    .leg-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 10px;
+      color: var(--paper-muted);
+    }
+
+    .leg-route {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .iata {
+      font-family: var(--font-sans);
+      font-size: clamp(1.75rem, 4.5vw, 2.25rem);
+      font-weight: 500;
+      letter-spacing: -0.03em;
+      line-height: 1;
+      color: var(--paper-ink);
+    }
+
+    .city {
+      font-size: 11px;
+      color: var(--paper-muted);
+      margin-top: 4px;
+    }
+
+    .time {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 500;
+      margin-top: 3px;
+      color: var(--paper-ink);
+    }
+
+    .leg-right {
+      text-align: right;
+    }
+
+    .leg-line-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .leg-line {
+      width: 100%;
+      height: 1px;
+      background-color: var(--paper-ink);
+      position: relative;
+    }
+
+    .leg-line::before,
+    .leg-line::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      width: 4px;
+      height: 4px;
+      background-color: var(--paper-ink);
+      transform: translateY(-50%);
+    }
+    .leg-line::before { left: 0; }
+    .leg-line::after { right: 0; }
+
+    .leg-code {
+      font-size: 9px;
+      color: var(--paper-muted);
+    }
+
+    /* Semicircular side notches & dashed perforation divider */
+    .ticket-perf {
+      position: relative;
+      height: 20px;
+      display: flex;
+      align-items: center;
+    }
+
+    .ticket-perf::before,
+    .ticket-perf::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background-color: var(--bg);
+      transform: translateY(-50%);
+      z-index: 2;
+    }
+
+    .ticket-perf::before { left: -9px; }
+    .ticket-perf::after { right: -9px; }
+
+    .ticket-perf-line {
+      width: 100%;
+      border-top: 1px dashed rgba(20, 20, 19, 0.28);
+    }
+
+    .ticket-foot {
+      padding: 14px 18px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    @media (min-width: 768px) {
+      .ticket-foot {
+        padding: 16px 28px 20px;
+      }
+    }
+
+    .ticket-foot-meta {
+      font-size: 10px;
+      color: var(--paper-muted);
+    }
+
+    .barcode-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* ==========================================================================
+       4. ADDRESS BLOCK (DIRECTLY UNDER FLIGHT TICKETS)
+       ========================================================================== */
+    .address-block {
+      border: 1px solid var(--hairline);
+      background-color: var(--surface);
+      padding: 18px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    @media (min-width: 640px) {
+      .address-block {
+        padding: 20px 28px;
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+      }
+    }
+
+    .address-label {
+      font-size: 10px;
+      color: var(--accent);
+      margin-bottom: 5px;
+    }
+
+    .address-value {
+      font-size: 15px;
+      font-weight: 400;
+      color: var(--ink);
+    }
+
+    .address-actions {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .action-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 8px 12px;
+      border: 1px solid var(--hairline-strong);
+      color: var(--ink);
+      transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .action-btn:hover {
+      border-color: var(--accent);
+      background-color: var(--surface-hover);
+    }
+
+    .action-btn.is-active {
+      border-color: var(--accent);
+      background-color: var(--accent-soft);
+      color: var(--ink);
+    }
+
+    /* ==========================================================================
+       5. 6-DAY ITINERARY
+       ========================================================================== */
+    .plan-section {
+      padding-top: 36px;
+      padding-bottom: 64px;
+    }
+
+    /* Horizontal day selector tabs */
+    .tabs-bar {
+      position: sticky;
+      top: 52px;
+      z-index: 90;
+      background-color: rgba(17, 17, 16, 0.96);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-top: 1px solid var(--hairline);
+      border-bottom: 1px solid var(--hairline);
+      margin-bottom: 32px;
+    }
+
+    .tabs-scroll {
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .tabs-scroll::-webkit-scrollbar {
+      display: none;
+    }
+
+    .tabs-list {
+      display: flex;
+      min-width: max-content;
+    }
+
+    .day-tab {
+      position: relative;
+      padding: 13px 15px;
+      font-size: 10px;
+      color: var(--ink-muted);
+      border-right: 1px solid var(--hairline);
+      transition: color 0.2s ease, background-color 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .day-tab:last-child {
+      border-right: none;
+    }
+
+    .day-tab:hover {
+      color: var(--ink);
+    }
+
+    .day-tab.is-active {
+      color: var(--ink);
+      background-color: var(--surface);
+    }
+
+    .day-tab.is-active::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 2px;
+      background-color: var(--accent);
+    }
+
+    .day-view {
+      animation: fadeIn 0.28s var(--ease-out);
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .day-head {
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--hairline);
+      margin-bottom: 24px;
+    }
+
+    .day-kicker {
+      font-size: 10px;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    .day-title {
+      font-size: clamp(1.5rem, 4.5vw, 2.15rem);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      color: var(--ink);
+      margin-bottom: 10px;
+    }
+
+    .day-note {
+      font-size: 14px;
+      color: var(--ink-muted);
+      max-width: 640px;
+    }
+
+    /* Anchor Card */
+    .anchor-card {
+      background-color: var(--surface);
+      border: 1px solid var(--hairline-strong);
+      padding: 20px;
+      margin-bottom: 30px;
+    }
+
+    @media (min-width: 768px) {
+      .anchor-card {
+        padding: 24px 28px;
+      }
+    }
+
+    .anchor-card--spoiler {
+      border-color: rgba(196, 154, 69, 0.45);
+    }
+
+    .anchor-kicker {
+      font-size: 10px;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    .anchor-title {
+      font-size: 1.25rem;
+      font-weight: 400;
+      color: var(--ink);
+      margin-bottom: 8px;
+    }
+
+    .anchor-desc {
+      font-size: 14px;
+      color: var(--ink-muted);
+      margin-bottom: 16px;
+      max-width: 620px;
+    }
+
+    .spoiler-revealed {
+      margin-top: 16px;
+      padding: 16px 18px;
+      background-color: var(--paper);
+      color: var(--paper-ink);
+      animation: fadeIn 0.25s var(--ease-out);
+    }
+
+    .spoiler-revealed-title {
+      font-size: 1.2rem;
+      font-weight: 500;
+      margin-bottom: 6px;
+    }
+
+    .spoiler-revealed-desc {
+      font-size: 13.5px;
+      color: var(--paper-muted);
+      margin-bottom: 14px;
+    }
+
+    .action-btn--paper {
+      border-color: var(--paper-ink);
+      color: var(--paper-ink);
+    }
+
+    .action-btn--paper:hover {
+      background-color: var(--paper-ink);
+      color: var(--paper);
+      border-color: var(--paper-ink);
+    }
+
+    /* Nearby spots list */
+    .spots-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 10px;
+      color: var(--ink-muted);
+      margin-bottom: 10px;
+    }
+
+    .spots-list {
+      border-top: 1px solid var(--hairline);
+    }
+
+    .spot-item {
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .spot-trigger {
+      width: 100%;
+      padding: 15px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      text-align: left;
+    }
+
+    .spot-trigger:hover .spot-name {
+      color: #FFFFFF;
+    }
+
+    .spot-name-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .spot-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background-color: var(--accent);
+      flex-shrink: 0;
+      opacity: 0;
+      transition: opacity 0.2s ease;
+    }
+
+    .spot-item.is-saved .spot-dot {
+      opacity: 1;
+    }
+
+    .spot-name {
+      font-size: 15px;
+      font-weight: 400;
+      color: var(--ink);
+      transition: color 0.2s ease;
+    }
+
+    .spot-chevron {
+      width: 16px;
+      height: 16px;
+      color: var(--ink-muted);
+      transition: transform 0.24s var(--ease-out), color 0.2s ease;
+      flex-shrink: 0;
+    }
+
+    .spot-item.is-open .spot-chevron {
+      transform: rotate(180deg);
+      color: var(--ink);
+    }
+
+    .spot-panel {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.26s var(--ease-out);
+    }
+
+    .spot-item.is-open .spot-panel {
+      grid-template-rows: 1fr;
+    }
+
+    .spot-panel-inner {
+      overflow: hidden;
+    }
+
+    .spot-panel-body {
+      padding: 0 0 18px 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .spot-desc {
+      font-size: 13.5px;
+      color: var(--ink-muted);
+      max-width: 620px;
+    }
+
+    .spot-actions {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* ==========================================================================
+       6. FOOTER
+       ========================================================================== */
+    .footer {
+      border-top: 1px solid var(--hairline);
+      padding: 28px 0 44px;
+      font-size: 10px;
+      color: var(--ink-muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .footer-replay {
+      font-size: 10px;
+      color: var(--ink-faint);
+      border-bottom: 1px solid var(--hairline);
+      padding-bottom: 2px;
+      transition: color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .footer-replay:hover {
+      color: var(--ink);
+      border-color: var(--ink);
+    }
+
+    /* ==========================================================================
+       SAVED PLACES SLIDE-OVER DRAWER
+       ========================================================================== */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 300;
+      background-color: rgba(10, 10, 9, 0.72);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.28s ease;
+    }
+
+    .drawer-backdrop.is-open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 310;
+      width: 100%;
+      max-width: 390px;
+      background-color: var(--surface);
+      border-left: 1px solid var(--hairline-strong);
+      transform: translateX(100%);
+      transition: transform 0.35s var(--ease-out);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .drawer.is-open {
+      transform: translateX(0);
+    }
+
+    .drawer-head {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--hairline);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .drawer-title {
+      font-size: 11px;
+      color: var(--ink);
+    }
+
+    .drawer-close {
+      width: 30px;
+      height: 30px;
+      border: 1px solid var(--hairline-strong);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--ink);
+    }
+
+    .drawer-close:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .drawer-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 14px 20px;
+    }
+
+    .drawer-empty {
+      font-size: 13px;
+      color: var(--ink-muted);
+      padding: 20px 0;
+    }
+
+    .drawer-item {
+      padding: 14px 0;
+      border-bottom: 1px solid var(--hairline);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .drawer-item-day {
+      font-size: 9px;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    .drawer-item-name {
+      font-size: 14px;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+
+    .drawer-item-link {
+      font-size: 10px;
+      color: var(--ink-muted);
+      border-bottom: 1px solid var(--hairline-strong);
+      padding-bottom: 1px;
+    }
+
+    .drawer-item-link:hover {
+      color: var(--ink);
+    }
+
+    .drawer-remove {
+      font-size: 9px;
+      color: var(--ink-muted);
+      padding: 4px 8px;
+      border: 1px solid var(--hairline);
+      flex-shrink: 0;
+    }
+
+    .drawer-remove:hover {
+      border-color: var(--ink);
+      color: var(--ink);
+    }
+  </style>
+</head>
+<body class="is-locked">
+
+  <!-- ========================================================================
+       1. OPENING COVER (ARCHIVAL FOLDER)
+       ======================================================================== -->
+  <section id="cover" class="cover" aria-label="Okładka dokumentu podróży">
+    <span class="crop-mark crop-mark--tl" aria-hidden="true"></span>
+    <span class="crop-mark crop-mark--tr" aria-hidden="true"></span>
+    <span class="crop-mark crop-mark--bl" aria-hidden="true"></span>
+    <span class="crop-mark crop-mark--br" aria-hidden="true"></span>
+
+    <div class="cover-top mono">
+      <span>55.95°N 3.22°W · DEAN VILLAGE</span>
+      <span>04 / 2027</span>
+    </div>
+
+    <div class="cover-center">
+      <h1 class="cover-quote">I dwell in Possibility –</h1>
+      <div class="cover-divider mono">
+        <span>EMILY DICKINSON</span>
+        <span>18–23.04.2027</span>
+      </div>
+    </div>
+
+    <div class="cover-bottom">
+      <div id="tear-track" class="tear-track" role="button" tabindex="0" aria-label="Przeciągnij lub dotknij, aby otworzyć">
+        <div id="tear-fill" class="tear-fill" aria-hidden="true"></div>
+        <div id="tear-handle" class="tear-handle" aria-hidden="true">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3">
+            <path d="M3 8h10M9 4l4 4-4 4" />
+          </svg>
+        </div>
+        <span class="tear-label mono">PRZECIĄGNIJ LUB DOTKNIJ, ABY OTWORZYĆ</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       2. STICKY TOP BAR
+       ======================================================================== -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#top" class="topbar-brand mono">EDYNBURG · IV 2027</a>
+      <div id="countdown" class="topbar-countdown mono" aria-label="Odliczanie do wylotu">--d · --h · --m · --s</div>
+      <button id="open-drawer-btn" type="button" class="saved-btn mono">
+        ZAPISANE (<span id="saved-count" class="accent">0</span>)
+      </button>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       MAIN CONTENT
+       ======================================================================== -->
+  <main id="main-content" class="main-content">
+
+    <!-- 3. FLIGHT TICKETS & 4. ADDRESS BLOCK -->
+    <section id="top" class="top-section">
+      <div class="container">
+        <!-- Boarding Pass -->
+        <article class="ticket" aria-label="Karta pokładowa">
+          <div class="ticket-head mono">
+            <span>KARTA POKŁADOWA · 2 OSOBY</span>
+            <span>POZ ↔ EDI</span>
+          </div>
+
+          <div class="ticket-legs">
+            <div class="leg">
+              <div class="leg-meta mono">
+                <span>WYLOT · ND, 18.04.2027</span>
+                <span>FR6619</span>
+              </div>
+              <div class="leg-route">
+                <div>
+                  <div class="iata">POZ</div>
+                  <div class="city">Poznań</div>
+                  <div class="time">06:00</div>
+                </div>
+                <div class="leg-line-wrap">
+                  <div class="leg-line" aria-hidden="true"></div>
+                  <span class="leg-code mono">BEZPOŚREDNI</span>
+                </div>
+                <div class="leg-right">
+                  <div class="iata">EDI</div>
+                  <div class="city">Edynburg</div>
+                  <div class="time">07:25</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="leg">
+              <div class="leg-meta mono">
+                <span>POWRÓT · PT, 23.04.2027</span>
+                <span>FR6618</span>
+              </div>
+              <div class="leg-route">
+                <div>
+                  <div class="iata">EDI</div>
+                  <div class="city">Edynburg</div>
+                  <div class="time">14:15</div>
+                </div>
+                <div class="leg-line-wrap">
+                  <div class="leg-line" aria-hidden="true"></div>
+                  <span class="leg-code mono">BEZPOŚREDNI</span>
+                </div>
+                <div class="leg-right">
+                  <div class="iata">POZ</div>
+                  <div class="city">Poznań</div>
+                  <div class="time">17:35</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="ticket-perf" aria-hidden="true">
+            <div class="ticket-perf-line"></div>
+          </div>
+
+          <div class="ticket-foot">
+            <span class="ticket-foot-meta mono">18–23.04.2027 · 5 NOCY</span>
+            <div class="barcode-wrap" aria-hidden="true">
+              <svg width="132" height="28" viewBox="0 0 132 28" fill="#141413">
+                <rect x="0" y="0" width="2" height="28" />
+                <rect x="4" y="0" width="1" height="28" />
+                <rect x="7" y="0" width="3" height="28" />
+                <rect x="12" y="0" width="1" height="28" />
+                <rect x="16" y="0" width="2" height="28" />
+                <rect x="20" y="0" width="4" height="28" />
+                <rect x="27" y="0" width="1" height="28" />
+                <rect x="30" y="0" width="2" height="28" />
+                <rect x="35" y="0" width="1" height="28" />
+                <rect x="39" y="0" width="3" height="28" />
+                <rect x="45" y="0" width="2" height="28" />
+                <rect x="50" y="0" width="1" height="28" />
+                <rect x="54" y="0" width="4" height="28" />
+                <rect x="61" y="0" width="1" height="28" />
+                <rect x="64" y="0" width="2" height="28" />
+                <rect x="69" y="0" width="3" height="28" />
+                <rect x="75" y="0" width="1" height="28" />
+                <rect x="79" y="0" width="2" height="28" />
+                <rect x="84" y="0" width="1" height="28" />
+                <rect x="88" y="0" width="4" height="28" />
+                <rect x="95" y="0" width="2" height="28" />
+                <rect x="100" y="0" width="1" height="28" />
+                <rect x="104" y="0" width="3" height="28" />
+                <rect x="110" y="0" width="1" height="28" />
+                <rect x="114" y="0" width="2" height="28" />
+                <rect x="119" y="0" width="4" height="28" />
+                <rect x="126" y="0" width="2" height="28" />
+                <rect x="130" y="0" width="2" height="28" />
+              </svg>
+            </div>
+          </div>
+        </article>
+
+        <!-- 4. Address Block (Directly under tickets, address only) -->
+        <div class="address-block" aria-label="Adres noclegu">
+          <div>
+            <div class="address-label mono">ADRES · DEAN VILLAGE</div>
+            <div class="address-value">10 Dean Path Buildings, Edinburgh, EH4 3AZ</div>
+          </div>
+          <div class="address-actions">
+            <a id="address-maps-link" href="#" target="_blank" rel="noopener noreferrer" class="action-btn">
+              Google Maps ↗
+            </a>
+            <button id="copy-address-btn" type="button" class="action-btn">
+              Kopiuj adres
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. 6-DAY ITINERARY -->
+    <section id="plan" class="plan-section" aria-label="Plan na 6 dni">
+      <div class="tabs-bar">
+        <div class="container tabs-scroll">
+          <div id="day-tabs" class="tabs-list" role="tablist" aria-label="Wybór dnia"></div>
+        </div>
+      </div>
+
+      <div class="container">
+        <div id="day-view" class="day-view"></div>
+      </div>
+    </section>
+
+    <!-- 6. FOOTER -->
+    <footer class="container footer mono">
+      <span>EDYNBURG · 18–23.04.2027 · 10 DEAN PATH BUILDINGS, EH4 3AZ</span>
+      <button id="replay-cover-btn" type="button" class="footer-replay mono">Okładka</button>
+    </footer>
+  </main>
+
+  <!-- SAVED PLACES DRAWER -->
+  <div id="drawer-backdrop" class="drawer-backdrop" aria-hidden="true"></div>
+  <aside id="drawer" class="drawer" aria-label="Zapisane miejsca" aria-hidden="true">
+    <div class="drawer-head">
+      <span class="drawer-title mono">ZAPISANE MIEJSCA</span>
+      <button id="close-drawer-btn" type="button" class="drawer-close" aria-label="Zamknij">
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3">
+          <path d="M3 3l10 10M13 3L3 13" />
+        </svg>
+      </button>
+    </div>
+    <div id="drawer-body" class="drawer-body"></div>
+  </aside>
+
+  <script>
+    /* ==========================================================================
+       DATA & DYNAMIC MAPS HELPER
+       ========================================================================== */
+    const ADDRESS_TEXT = '10 Dean Path Buildings, Edinburgh, EH4 3AZ';
+
+    function buildMapsUrl(mapQuery) {
+      return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(mapQuery);
+    }
+
+    const DAYS = [
+      {
+        id: '01',
+        tab: '01 Nd 18.04',
+        kicker: 'DZIEŃ 01 · ND, 18.04',
+        title: 'Dean Village, Stockbridge i New Town',
+        note: 'Lądowanie o 07:25. Spokojny pierwszy dzień w okolicy mieszkania, bez gonitwy.',
+        anchor: {
+          spoiler: false,
+          title: 'The Dome (George Street)',
+          desc: 'Popołudniowa herbata albo wczesny obiad w dawnym banku pod dużą kopułą.',
+          mapQuery: 'The Dome George Street Edinburgh'
+        },
+        spots: [
+          { id: 'd1-1', name: 'Water of Leith Walkway & Stockbridge', desc: 'Spacer wzdłuż rzeki prosto z Dean Village do spokojnej dzielnicy z małymi sklepami.', mapQuery: 'Stockbridge Edinburgh' },
+          { id: 'd1-2', name: 'The Pantry', desc: 'Dobre miejsce na porządne śniadanie w Stockbridge.', mapQuery: 'The Pantry Stockbridge Edinburgh' },
+          { id: 'd1-3', name: 'Söderberg', desc: 'Kawa i skandynawskie wypieki po drodze.', mapQuery: 'Söderberg Stockbridge Edinburgh' },
+          { id: 'd1-4', name: 'Stockbridge Market', desc: 'Niedzielny targ z lokalnym jedzeniem i drobiazgami.', mapQuery: 'Stockbridge Market Edinburgh' },
+          { id: 'd1-5', name: 'Circus Lane', desc: 'Krótka, brukowana uliczka rzut beretem od głównej ulicy.', mapQuery: 'Circus Lane Edinburgh' },
+          { id: 'd1-6', name: 'Royal Botanic Garden', desc: 'Duży ogród na spokojny spacer.', mapQuery: 'Royal Botanic Garden Edinburgh' },
+          { id: 'd1-7', name: 'Modern One', desc: 'Galeria sztuki nowoczesnej i ogród rzeźb blisko mieszkania.', mapQuery: 'National Galleries Scotland Modern One Edinburgh' }
+        ]
+      },
+      {
+        id: '02',
+        tab: '02 Pn 19.04',
+        kicker: 'DZIEŃ 02 · PN, 19.04',
+        title: 'Old Town',
+        note: 'Stare Miasto — wszystko jest blisko siebie, do przejścia pieszo.',
+        anchor: {
+          spoiler: false,
+          title: 'Edinburgh Castle',
+          desc: 'Główny punkt dnia, warto zostawić sobie 2–3 godziny.',
+          mapQuery: 'Edinburgh Castle Edinburgh'
+        },
+        spots: [
+          { id: 'd2-1', name: 'The Milkman', desc: 'Malutka kawiarnia na Cockburn Street na poranną kawę.', mapQuery: 'The Milkman Cockburn Street Edinburgh' },
+          { id: 'd2-2', name: "The Writers' Museum", desc: "Nieduże, darmowe muzeum szkockich pisarzy w zaułku Lady Stair's Close.", mapQuery: 'The Writers Museum Edinburgh' },
+          { id: 'd2-3', name: 'Victoria Street', desc: 'Zakręcona ulica schodząca w stronę Grassmarket.', mapQuery: 'Victoria Street Edinburgh' },
+          { id: 'd2-4', name: 'Oink', desc: 'Szybka bułka z pieczoną wieprzowiną na Victoria Street.', mapQuery: 'Oink Victoria Street Edinburgh' },
+          { id: 'd2-5', name: 'Makars Gourmet Mash Bar', desc: 'Konkretny szkocki obiad, jeśli chce się usiąść na dłużej.', mapQuery: 'Makars Gourmet Mash Bar Edinburgh' },
+          { id: 'd2-6', name: 'Armchair Books', desc: 'Antykwariat przy West Port zapchany książkami po sam sufit.', mapQuery: 'Armchair Books West Port Edinburgh' },
+          { id: 'd2-7', name: "Mary's Milk Bar", desc: 'Rzemieślnicze lody albo gorąca czekolada na Grassmarket.', mapQuery: 'Marys Milk Bar Grassmarket Edinburgh' },
+          { id: 'd2-8', name: 'The Vennel Viewpoint', desc: 'Kamienne schody z dobrym widokiem na zamek.', mapQuery: 'The Vennel Viewpoint Edinburgh' },
+          { id: 'd2-9', name: 'Greyfriars Kirkyard', desc: 'Stary, spokojny cmentarz w centrum.', mapQuery: 'Greyfriars Kirkyard Edinburgh' },
+          { id: 'd2-10', name: "The Devil's Advocate / The Bow Bar", desc: 'Wieczorna whisky albo drink (pierwszy w zaułku, drugi to klasyczny pub).', mapQuery: 'The Devils Advocate Edinburgh' },
+          { id: 'd2-11', name: "The Real Mary King's Close", desc: 'Podziemne uliczki pod Royal Mile (dobra opcja na deszcz).', mapQuery: 'The Real Mary Kings Close Edinburgh' },
+          { id: 'd2-12', name: 'National Museum of Scotland', desc: 'Duże, darmowe muzeum w centrum (świetne na deszcz).', mapQuery: 'National Museum of Scotland Edinburgh' }
+        ]
+      },
+      {
+        id: '03',
+        tab: '03 Wt 20.04',
+        kicker: 'DZIEŃ 03 · WT, 20.04',
+        title: 'Leith',
+        note: 'Portowa część miasta nad wodą, mniej turystyczna niż centrum. Najprościej dojechać tramwajem.',
+        anchor: {
+          spoiler: true,
+          hiddenHeader: 'WIECZÓR · LEITH',
+          hiddenHint: 'Kolacja nad wodą — kliknij, żeby odsłonić.',
+          title: 'The Kitchin',
+          desc: 'Kolacja degustacyjna w dawnym magazynie przy The Shore.',
+          mapQuery: 'The Kitchin The Shore Leith Edinburgh'
+        },
+        spots: [
+          { id: 'd3-1', name: 'Topping & Company Booksellers', desc: 'Duża niezależna księgarnia z drabinami, fajny przystanek po drodze do Leith.', mapQuery: 'Topping & Company Booksellers Edinburgh' },
+          { id: 'd3-2', name: 'The Shore', desc: 'Spacer wzdłuż kanału i starego portu.', mapQuery: 'The Shore Leith Edinburgh' },
+          { id: 'd3-3', name: "Mimi's Bakehouse", desc: 'Kawa i wypieki przy The Shore.', mapQuery: 'Mimis Bakehouse The Shore Leith Edinburgh' },
+          { id: 'd3-4', name: 'The Roseleaf', desc: 'Przytulny bar na lekki lunch albo drinka.', mapQuery: 'The Roseleaf Leith Edinburgh' },
+          { id: 'd3-5', name: 'Royal Yacht Britannia', desc: 'Dawny królewski jacht przy Ocean Terminal (opcja na 2–3 godziny pod dachem).', mapQuery: 'Royal Yacht Britannia Edinburgh' }
+        ]
+      },
+      {
+        id: '04',
+        tab: '04 Śr 21.04',
+        kicker: 'DZIEŃ 04 · ŚR, 21.04',
+        title: 'Rosslyn i okolice',
+        note: 'Krótki wyjazd autobusem na południe od miasta, a po powrocie wolne popołudnie.',
+        anchor: {
+          spoiler: false,
+          title: 'Rosslyn Chapel & Roslin Glen',
+          desc: 'XV-wieczna kaplica i spacer w wąwozie tuż poniżej.',
+          mapQuery: 'Rosslyn Chapel Roslin Scotland'
+        },
+        spots: [
+          { id: 'd4-1', name: 'Johnnie Walker Princes Street', desc: 'Degustacja whisky w centrum (dobry Plan B, gdyby nie chciało się jechać za miasto).', mapQuery: 'Johnnie Walker Princes Street Edinburgh' },
+          { id: 'd4-2', name: 'The Meadows & Bruntsfield', desc: 'Park i lokalne kawiarnie w sąsiedniej dzielnicy.', mapQuery: 'The Meadows Edinburgh' },
+          { id: 'd4-3', name: 'The Sheep Heid Inn', desc: 'Jeden z najstarszych pubów w Szkocji w Duddingston.', mapQuery: 'The Sheep Heid Inn Duddingston Edinburgh' },
+          { id: 'd4-4', name: 'TIMBERYARD', desc: 'Nowoczesna kuchnia szkocka w centrum (opcja na kolację).', mapQuery: 'TIMBERYARD Lady Lawson Street Edinburgh' }
+        ]
+      },
+      {
+        id: '05',
+        tab: '05 Czw 22.04',
+        kicker: 'DZIEŃ 05 · CZW, 22.04',
+        title: 'Centrum, galerie i ostatni wieczór',
+        note: 'Ostatni pełny dzień — wybór pod pogodę i energię.',
+        anchor: {
+          spoiler: true,
+          hiddenHeader: 'WIECZÓR · PRZY ZAMKU',
+          hiddenHint: 'Kolacja na koniec wyjazdu — kliknij, żeby odsłonić.',
+          title: 'Witchery by the Castle',
+          desc: 'Kolacja przy świecach tuż przy bramie zamku (w odwodzie: TIMBERYARD).',
+          mapQuery: 'Witchery by the Castle Edinburgh'
+        },
+        spots: [
+          { id: 'd5-1', name: 'West End', desc: 'Poranna kawa blisko mieszkania.', mapQuery: 'West End Edinburgh' },
+          { id: 'd5-2', name: 'Scottish National Gallery', desc: 'Główna galeria sztuki przy Princes Street Gardens (wstęp wolny).', mapQuery: 'Scottish National Gallery Edinburgh' },
+          { id: 'd5-3', name: 'Scottish National Portrait Gallery', desc: 'Darmowa galeria na Queen Street ze świetnym holem.', mapQuery: 'Scottish National Portrait Gallery Edinburgh' },
+          { id: 'd5-4', name: 'Princes Street Gardens & Scott Monument', desc: 'Spacer w dole pod zamkiem.', mapQuery: 'Princes Street Gardens Edinburgh' },
+          { id: 'd5-5', name: "Dunbar's Close Garden", desc: 'Cichy, ukryty ogród w zaułku przy Royal Mile.', mapQuery: 'Dunbars Close Garden Edinburgh' },
+          { id: 'd5-6', name: 'Calton Hill', desc: 'Krótkie podejście na punkt widokowy z panoramą miasta.', mapQuery: 'Calton Hill Edinburgh' },
+          { id: 'd5-7', name: 'Holyrood Park & Salisbury Crags', desc: 'Spacer po wzgórzach z widokiem na miasto, jeśli dopisze pogoda.', mapQuery: 'Salisbury Crags Edinburgh' },
+          { id: 'd5-8', name: 'Panda & Sons', desc: 'Bar koktajlowy schowany za drzwiami dawnego zakładu fryzjerskiego.', mapQuery: 'Panda & Sons Queen Street Edinburgh' }
+        ]
+      },
+      {
+        id: '06',
+        tab: '06 Pt 23.04',
+        kicker: 'DZIEŃ 06 · PT, 23.04',
+        title: 'Powrót',
+        note: 'Lot FR6618 o 14:15. Na lotnisko najlepiej ruszyć ok. 11:00–11:15 (Airlink 100 z Shandwick Place albo tramwaj).',
+        anchor: null,
+        spots: [
+          { id: 'd6-1', name: 'Dean Village rano', desc: 'Spokojny spacer koło mieszkania przed pakowaniem.', mapQuery: 'Dean Village Edinburgh' },
+          { id: 'd6-2', name: 'Shandwick Place', desc: 'Ostatnia kawa przy przystanku na lotnisko.', mapQuery: 'Shandwick Place Edinburgh' }
+        ]
+      }
+    ];
+
+    /* ==========================================================================
+       STATE & PERSISTENCE
+       ========================================================================== */
+    const STORAGE_KEY = 'edi_2027_saved_v4';
+    let activeDayId = '01';
+    const revealedSpoilers = new Set();
+    const expandedSpots = new Set();
+
+    function loadSaved() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return new Set(raw ? JSON.parse(raw) : []);
+      } catch (e) {
+        return new Set();
+      }
+    }
+
+    function persistSaved(set) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(Array.from(set)));
+      } catch (e) {}
+    }
+
+    const savedSpots = loadSaved();
+
+    /* ==========================================================================
+       1. OPENING COVER INTERACTION (DRAG OR TAP/CLICK)
+       ========================================================================== */
+    const coverEl = document.getElementById('cover');
+    const mainContentEl = document.getElementById('main-content');
+    const tearTrack = document.getElementById('tear-track');
+    const tearHandle = document.getElementById('tear-handle');
+    const tearFill = document.getElementById('tear-fill');
+    const replayCoverBtn = document.getElementById('replay-cover-btn');
+
+    let isCoverOpen = false;
+    let isDragging = false;
+    let startX = 0;
+    let maxDrag = 0;
+    let didDrag = false;
+
+    function openCover() {
+      if (isCoverOpen) return;
+      isCoverOpen = true;
+
+      tearTrack.classList.add('is-cutting');
+      const trackW = tearTrack.getBoundingClientRect().width;
+      const handleW = tearHandle.getBoundingClientRect().width;
+      const targetX = Math.max(0, trackW - handleW);
+
+      tearHandle.style.transition = 'transform 0.35s cubic-bezier(0.77, 0, 0.175, 1)';
+      tearHandle.style.transform = `translateX(${targetX}px)`;
+
+      setTimeout(() => {
+        coverEl.classList.add('is-opened');
+        mainContentEl.classList.add('is-visible');
+        document.body.classList.remove('is-locked');
+      }, 320);
+
+      setTimeout(() => {
+        coverEl.classList.add('is-done');
+      }, 1250);
+    }
+
+    function replayCover() {
+      isCoverOpen = false;
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      document.body.classList.add('is-locked');
+      coverEl.classList.remove('is-done', 'is-opened');
+      mainContentEl.classList.remove('is-visible');
+      tearTrack.classList.remove('is-cutting');
+      tearHandle.style.transition = 'none';
+      tearHandle.style.transform = 'translateX(0px)';
+      tearFill.style.width = '0%';
+    }
+
+    tearTrack.addEventListener('pointerdown', (e) => {
+      if (isCoverOpen) return;
+      isDragging = true;
+      didDrag = false;
+      startX = e.clientX;
+      const trackRect = tearTrack.getBoundingClientRect();
+      const handleRect = tearHandle.getBoundingClientRect();
+      maxDrag = Math.max(1, trackRect.width - handleRect.width);
+      tearHandle.style.transition = 'none';
+      tearTrack.setPointerCapture(e.pointerId);
+    });
+
+    tearTrack.addEventListener('pointermove', (e) => {
+      if (!isDragging || isCoverOpen) return;
+      const dx = e.clientX - startX;
+      if (Math.abs(dx) > 6) didDrag = true;
+      const clamped = Math.min(Math.max(0, dx), maxDrag);
+      const pct = (clamped / maxDrag) * 100;
+      tearHandle.style.transform = `translateX(${clamped}px)`;
+      tearFill.style.width = `${pct}%`;
+
+      if (pct >= 62) {
+        isDragging = false;
+        openCover();
+      }
+    });
+
+    function finishDrag(e) {
+      if (!isDragging || isCoverOpen) return;
+      isDragging = false;
+      try { tearTrack.releasePointerCapture(e.pointerId); } catch (err) {}
+
+      if (!didDrag) {
+        openCover();
+      } else {
+        tearHandle.style.transition = 'transform 0.28s cubic-bezier(0.22, 1, 0.36, 1)';
+        tearHandle.style.transform = 'translateX(0px)';
+        tearFill.style.width = '0%';
+      }
+    }
+
+    tearTrack.addEventListener('pointerup', finishDrag);
+    tearTrack.addEventListener('pointercancel', finishDrag);
+    tearTrack.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        openCover();
+      }
+    });
+
+    replayCoverBtn.addEventListener('click', replayCover);
+
+    /* ==========================================================================
+       2. LIVE COUNTDOWN (2027-04-18T06:00:00+02:00)
+       ========================================================================== */
+    function initCountdown() {
+      const target = new Date('2027-04-18T06:00:00+02:00').getTime();
+      const cdEl = document.getElementById('countdown');
+
+      function update() {
+        const diff = Math.max(0, target - Date.now());
+        const d = String(Math.floor(diff / 86400000)).padStart(2, '0');
+        const h = String(Math.floor((diff / 3600000) % 24)).padStart(2, '0');
+        const m = String(Math.floor((diff / 60000) % 60)).padStart(2, '0');
+        const s = String(Math.floor((diff / 1000) % 60)).padStart(2, '0');
+        cdEl.textContent = `${d}d · ${h}h · ${m}m · ${s}s`;
+      }
+
+      update();
+      setInterval(update, 1000);
+    }
+
+    /* ==========================================================================
+       4. ADDRESS ACTIONS (MAPS + COPY)
+       ========================================================================== */
+    function initAddressBlock() {
+      const mapsLink = document.getElementById('address-maps-link');
+      const copyBtn = document.getElementById('copy-address-btn');
+      mapsLink.href = buildMapsUrl(ADDRESS_TEXT);
+
+      let resetTimer = null;
+      copyBtn.addEventListener('click', () => {
+        const ta = document.createElement('textarea');
+        ta.value = ADDRESS_TEXT;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+        } catch (err) {}
+        document.body.removeChild(ta);
+
+        copyBtn.textContent = 'Skopiowano';
+        copyBtn.classList.add('is-active');
+        clearTimeout(resetTimer);
+        resetTimer = setTimeout(() => {
+          copyBtn.textContent = 'Kopiuj adres';
+          copyBtn.classList.remove('is-active');
+        }, 1800);
+      });
+    }
+
+    /* ==========================================================================
+       5. DAY TABS, ANCHOR CARD & EXPANDABLE SPOTS
+       ========================================================================== */
+    const tabsEl = document.getElementById('day-tabs');
+    const dayViewEl = document.getElementById('day-view');
+    const savedCountEl = document.getElementById('saved-count');
+
+    function updateSavedCount() {
+      savedCountEl.textContent = String(savedSpots.size);
+    }
+
+    function renderTabs() {
+      tabsEl.innerHTML = '';
+      DAYS.forEach((day) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.role = 'tab';
+        btn.className = `day-tab mono ${activeDayId === day.id ? 'is-active' : ''}`;
+        btn.setAttribute('aria-selected', activeDayId === day.id ? 'true' : 'false');
+        btn.textContent = day.tab;
+        btn.addEventListener('click', () => {
+          activeDayId = day.id;
+          renderTabs();
+          renderActiveDay();
+        });
+        tabsEl.appendChild(btn);
+      });
+    }
+
+    function renderActiveDay() {
+      const day = DAYS.find((d) => d.id === activeDayId);
+      if (!day) return;
+
+      let anchorHTML = '';
+      if (day.anchor) {
+        if (day.anchor.spoiler) {
+          const isRevealed = revealedSpoilers.has(day.id);
+          anchorHTML = `
+            <div class="anchor-card anchor-card--spoiler">
+              <div class="anchor-kicker mono">${day.anchor.hiddenHeader}</div>
+              ${
+                !isRevealed
+                  ? `<p class="anchor-desc">${day.anchor.hiddenHint}</p>`
+                  : `
+                    <div class="spoiler-revealed">
+                      <div class="spoiler-revealed-title">${day.anchor.title}</div>
+                      <p class="spoiler-revealed-desc">${day.anchor.desc}</p>
+                      <a href="${buildMapsUrl(day.anchor.mapQuery)}" target="_blank" rel="noopener noreferrer" class="action-btn action-btn--paper">
+                        Google Maps ↗
+                      </a>
+                    </div>
+                  `
+              }
+              <div style="margin-top: 14px;">
+                <button type="button" class="action-btn" data-toggle-spoiler="${day.id}">
+                  ${isRevealed ? 'Ukryj' : 'Odkryj'}
+                </button>
+              </div>
+            </div>
+          `;
+        } else {
+          anchorHTML = `
+            <div class="anchor-card">
+              <div class="anchor-kicker mono">GŁÓWNY PUNKT DNIA</div>
+              <h3 class="anchor-title">${day.anchor.title}</h3>
+              <p class="anchor-desc">${day.anchor.desc}</p>
+              <a href="${buildMapsUrl(day.anchor.mapQuery)}" target="_blank" rel="noopener noreferrer" class="action-btn">
+                Google Maps ↗
+              </a>
+            </div>
+          `;
+        }
+      }
+
+      const spotsHTML = day.spots
+        .map((spot) => {
+          const isOpen = expandedSpots.has(spot.id);
+          const isSaved = savedSpots.has(spot.id);
+          return `
+            <div class="spot-item ${isOpen ? 'is-open' : ''} ${isSaved ? 'is-saved' : ''}" data-spot-row="${spot.id}">
+              <button
+                type="button"
+                class="spot-trigger"
+                data-toggle-spot="${spot.id}"
+                aria-expanded="${isOpen ? 'true' : 'false'}"
+              >
+                <span class="spot-name-wrap">
+                  <span class="spot-dot" aria-hidden="true"></span>
+                  <span class="spot-name">${spot.name}</span>
+                </span>
+                <svg class="spot-chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true">
+                  <path d="M4 6l4 4 4-4" />
+                </svg>
+              </button>
+              <div class="spot-panel">
+                <div class="spot-panel-inner">
+                  <div class="spot-panel-body">
+                    <p class="spot-desc">${spot.desc}</p>
+                    <div class="spot-actions">
+                      <a href="${buildMapsUrl(spot.mapQuery)}" target="_blank" rel="noopener noreferrer" class="action-btn">
+                        Google Maps ↗
+                      </a>
+                      <button
+                        type="button"
+                        class="action-btn ${isSaved ? 'is-active' : ''}"
+                        data-save-spot="${spot.id}"
+                      >
+                        ${isSaved ? 'Zapisano' : 'Zapisz'}
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          `;
+        })
+        .join('');
+
+      dayViewEl.innerHTML = `
+        <div class="day-head">
+          <div class="day-kicker mono">${day.kicker}</div>
+          <h2 class="day-title">${day.title}</h2>
+          <p class="day-note">${day.note}</p>
+        </div>
+
+        ${anchorHTML}
+
+        <div class="spots-head mono">
+          <span>W OKOLICY (LUŹNE PROPOZYCJE)</span>
+          <span>${day.spots.length}</span>
+        </div>
+        <div class="spots-list">
+          ${spotsHTML}
+        </div>
+      `;
+
+      bindDayEvents();
+    }
+
+    function bindDayEvents() {
+      const spoilerBtn = dayViewEl.querySelector('[data-toggle-spoiler]');
+      if (spoilerBtn) {
+        spoilerBtn.addEventListener('click', () => {
+          const id = spoilerBtn.getAttribute('data-toggle-spoiler');
+          if (revealedSpoilers.has(id)) {
+            revealedSpoilers.delete(id);
+          } else {
+            revealedSpoilers.add(id);
+          }
+          renderActiveDay();
+        });
+      }
+
+      dayViewEl.querySelectorAll('[data-toggle-spot]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const id = btn.getAttribute('data-toggle-spot');
+          const row = btn.closest('.spot-item');
+          const willOpen = !expandedSpots.has(id);
+
+          if (willOpen) {
+            expandedSpots.add(id);
+            row.classList.add('is-open');
+            btn.setAttribute('aria-expanded', 'true');
+          } else {
+            expandedSpots.delete(id);
+            row.classList.remove('is-open');
+            btn.setAttribute('aria-expanded', 'false');
+          }
+        });
+      });
+
+      dayViewEl.querySelectorAll('[data-save-spot]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const id = btn.getAttribute('data-save-spot');
+          const row = btn.closest('.spot-item');
+
+          if (savedSpots.has(id)) {
+            savedSpots.delete(id);
+            btn.classList.remove('is-active');
+            btn.textContent = 'Zapisz';
+            row.classList.remove('is-saved');
+          } else {
+            savedSpots.add(id);
+            btn.classList.add('is-active');
+            btn.textContent = 'Zapisano';
+            row.classList.add('is-saved');
+          }
+
+          persistSaved(savedSpots);
+          updateSavedCount();
+          renderDrawer();
+        });
+      });
+    }
+
+    /* ==========================================================================
+       SAVED PLACES DRAWER
+       ========================================================================== */
+    const drawer = document.getElementById('drawer');
+    const drawerBackdrop = document.getElementById('drawer-backdrop');
+    const drawerBody = document.getElementById('drawer-body');
+    const openDrawerBtn = document.getElementById('open-drawer-btn');
+    const closeDrawerBtn = document.getElementById('close-drawer-btn');
+
+    function openDrawer() {
+      renderDrawer();
+      drawer.classList.add('is-open');
+      drawerBackdrop.classList.add('is-open');
+      drawer.setAttribute('aria-hidden', 'false');
+    }
+
+    function closeDrawer() {
+      drawer.classList.remove('is-open');
+      drawerBackdrop.classList.remove('is-open');
+      drawer.setAttribute('aria-hidden', 'true');
+    }
+
+    function renderDrawer() {
+      const items = [];
+      DAYS.forEach((day) => {
+        day.spots.forEach((spot) => {
+          if (savedSpots.has(spot.id)) {
+            items.push({ dayTab: day.tab, ...spot });
+          }
+        });
+      });
+
+      if (items.length === 0) {
+        drawerBody.innerHTML = `
+          <p class="drawer-empty">
+            Brak zapisanych miejsc. Rozwiń dowolną propozycję w planie i kliknij „Zapisz”.
+          </p>
+        `;
+        return;
+      }
+
+      drawerBody.innerHTML = items
+        .map(
+          (item) => `
+          <div class="drawer-item">
+            <div>
+              <div class="drawer-item-day mono">${item.dayTab}</div>
+              <div class="drawer-item-name">${item.name}</div>
+              <a href="${buildMapsUrl(item.mapQuery)}" target="_blank" rel="noopener noreferrer" class="drawer-item-link mono">
+                Google Maps ↗
+              </a>
+            </div>
+            <button type="button" class="drawer-remove mono" data-remove-id="${item.id}">Usuń</button>
+          </div>
+        `
+        )
+        .join('');
+
+      drawerBody.querySelectorAll('[data-remove-id]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const id = btn.getAttribute('data-remove-id');
+          savedSpots.delete(id);
+          persistSaved(savedSpots);
+          updateSavedCount();
+          renderActiveDay();
+          renderDrawer();
+        });
+      });
+    }
+
+    openDrawerBtn.addEventListener('click', openDrawer);
+    closeDrawerBtn.addEventListener('click', closeDrawer);
+    drawerBackdrop.addEventListener('click', closeDrawer);
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeDrawer();
+    });
+
+    /* ==========================================================================
+       INIT
+       ========================================================================== */
+    document.addEventListener('DOMContentLoaded', () => {
+      initCountdown();
+      initAddressBlock();
+      updateSavedCount();
+      renderTabs();
+      renderActiveDay();
+    });
+  </script>
+</body>
+</html>
